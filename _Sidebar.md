@@ -1,6 +1,6 @@
 
 * Javascript API
-    * [HTTP module](full-URL-of-wiki-page)
+    * [HTTP module](https://github.com/saveriocastellano/tinn/wiki/HTTP-module)
     * Log module
     * Redis module
     * Redis cluster module
