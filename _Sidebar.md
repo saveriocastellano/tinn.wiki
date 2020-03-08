@@ -1,6 +1,6 @@
 
 * Javascript API
-    * HTTP module
+    * [HTTP module](full-URL-of-wiki-page)
     * Log module
     * Redis module
     * Redis cluster module
