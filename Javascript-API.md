@@ -1,2 +1,1 @@
-
-* HTTP module
+This section describes ...
