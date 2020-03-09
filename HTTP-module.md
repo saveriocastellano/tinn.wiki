@@ -4,4 +4,4 @@ This module is based on CURL and FCGI++ libraries and provides the following fun
 
 **Http.init**
 
-**Http.openSocket(string addr)**
+**Http.openSocket**(_string addr_)
