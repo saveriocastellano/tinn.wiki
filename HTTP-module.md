@@ -25,8 +25,8 @@ Call this when you have done writing the response. This function closes the resp
 
 **Http.getParam**(_string param, [string defaultValue_])\
 Use this function to read request attributes that NGINX (or whatever other HTTP frontend you are using) passes
-to FCGI. 
-
+to FCGI. \
+The second argument _defaultValue_ is optional. When provided _getParam_ returns _defaultValue_ if the requested parameter isn't found.\
 What parameters are available depends on how the HTTP frontend is configured. A common configuration for NGINX defines the following parameters:
 ```sh
         fastcgi_param  GATEWAY_INTERFACE  CGI/1.1;
@@ -53,4 +53,3 @@ According to the above configuration you can get the querytring of the request b
 var qstr = Http.getParam('QUERY_STRING');
 ```
 
-The second argument _defaultValue_ is optional, when provided _getParam_ returns _defaultValue_ if the requested parameter isn't found.
