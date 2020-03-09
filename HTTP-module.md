@@ -3,4 +3,5 @@ This module is based on CURL and FCGI++ libraries and provides the following fun
 * sending external HTTP request (via CURL)
 
 **Http.init**
+
 **Http.openSocket(string addr)**
