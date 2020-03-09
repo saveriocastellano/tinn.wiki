@@ -2,3 +2,4 @@ This module is based on CURL and FCGI++ libraries and provides the following fun
 * web server (via FCGI)
 * sending external HTTP request (via CURL)
 
+**Http.init**
