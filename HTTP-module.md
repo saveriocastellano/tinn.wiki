@@ -17,5 +17,40 @@ Initializes FCGI library to prepare it to receive requests. Call this function o
 **Http.accept**()\
 This function is blocking and is used to wait for the next request on the current thread. When a request is sent to the thread by the underlying FCGI library the execution continues.
 
+**Http.print**(_string buf_)\
+Write _buf_ to the response buffer. Use this to write your HTTP response.
 
+**Http.finish**()\
+Call this when you have done writing the response. This function closes the response buffer and sends the response.
 
+**Http.getParam**(_string param, [string defaultValue_])\
+Use this function to read request attributes that NGINX (or whatever other HTTP frontend you are using) passes
+to FCGI. 
+
+What parameters are available depends on how the HTTP frontend is configured. A common configuration for NGINX defines the following parameters:
+```sh
+        fastcgi_param  GATEWAY_INTERFACE  CGI/1.1;
+        fastcgi_param  SERVER_SOFTWARE    nginx;
+        fastcgi_param  QUERY_STRING       $query_string;
+        fastcgi_param  REQUEST_METHOD     $request_method;
+        fastcgi_param  CONTENT_TYPE       $content_type;
+        fastcgi_param  CONTENT_LENGTH     $content_length;
+        fastcgi_param  SCRIPT_FILENAME    $document_root$fastcgi_script_name;
+        fastcgi_param  SCRIPT_NAME        $fastcgi_script_name;
+        fastcgi_param  REQUEST_URI        $request_uri;
+        fastcgi_param  DOCUMENT_URI       $document_uri;
+        fastcgi_param  DOCUMENT_ROOT      $document_root;
+        fastcgi_param  SERVER_PROTOCOL    $server_protocol;
+        fastcgi_param  REMOTE_ADDR        $remote_addr;
+        fastcgi_param  REMOTE_PORT        $remote_port;
+        fastcgi_param  SERVER_ADDR        $server_addr;
+        fastcgi_param  SERVER_PORT        $server_port;
+        fastcgi_param  SERVER_NAME        $server_name;
+```
+According to the above configuration you can get the querytring of the request by doing:
+
+```sh
+var qstr = Http.getParam('QUERY_STRING');
+```
+
+The second argument _defaultValue_ is optional, when provided _getParam_ returns _defaultValue_ if the requested parameter isn't found.
