@@ -9,14 +9,12 @@ Creates the listening socket for FCGI connections. Call this function only once 
 
 
 
-**Http.init**()
-
+**Http.init**()\
 Initializes FCGI library to prepare it to receive requests. Call this function only once in every thread.
 
 
 
-**Http.accept**()
-
+**Http.accept**()\
 This function is blocking and is used to wait for the next request on the current thread. When a request is sent to the thread by the underlying FCGI library the execution continues.
 
 
