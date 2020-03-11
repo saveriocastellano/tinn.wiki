@@ -10,18 +10,15 @@ _addr_ is a string that set the host/ip and port to listen to (e.g. '127.0.0.1:8
 
 
 **Http.init**()\
-Initializes FCGI library to prepare it to receive requests. Call this function only once in every thread.\
+Initializes FCGI library to prepare it to receive requests. Call this function only once in every thread.
+&nbsp;  
 
-
-  
-  
 
 **Http.accept**()\
 This function is blocking and is used to wait for the next request on the current thread. When a request is sent to the thread by the underlying FCGI library the execution continues.
 
 **Http.print**(_string buf_)\
 Write _buf_ to the response buffer. Use this to write your HTTP response.
-
 **Http.finish**()\
 Call this when you have done writing the response. This function closes the response buffer and sends the response.
 
