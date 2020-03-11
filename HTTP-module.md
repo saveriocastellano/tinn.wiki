@@ -6,6 +6,8 @@ This module is based on CURL and FCGI++ libraries and provides the following fun
 Creates the listening socket for FCGI connections. Call this function only once in the main thread.
 
 _addr_ is a string that set the host/ip and port to listen to (e.g. '127.0.0.1:8200')
+&nbsp;  
+&nbsp;  
 
 
 
@@ -13,16 +15,25 @@ _addr_ is a string that set the host/ip and port to listen to (e.g. '127.0.0.1:8
 Initializes FCGI library to prepare it to receive requests. Call this function only once in every thread.
 &nbsp;  
 &nbsp;  
-&nbsp;  
-
 
 **Http.accept**()\
 This function is blocking and is used to wait for the next request on the current thread. When a request is sent to the thread by the underlying FCGI library the execution continues.
+&nbsp;  
+&nbsp;  
+
 
 **Http.print**(_string buf_)\
 Write _buf_ to the response buffer. Use this to write your HTTP response.
+&nbsp;  
+&nbsp;  
+
+
 **Http.finish**()\
 Call this when you have done writing the response. This function closes the response buffer and sends the response.
+&nbsp;  
+&nbsp;  
+
+
 
 **Http.getParam**(_string param, [string defaultValue_])\
 Use this function to read request attributes that NGINX (or whatever other HTTP frontend you are using) passes
@@ -53,8 +64,14 @@ According to the above configuration you can get the querytring of the request b
 ```sh
 var qstr = Http.getParam('QUERY_STRING');
 ```
+&nbsp;  
+&nbsp;  
+
 
 **Http.getRequestBody**()\
 This function returns the request body (as a string) for POST requests.
+&nbsp;  
+&nbsp;  
+
 
 
