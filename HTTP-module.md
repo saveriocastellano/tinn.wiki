@@ -13,6 +13,8 @@ _addr_ is a string that set the host/ip and port to listen to (e.g. '127.0.0.1:8
 Initializes FCGI library to prepare it to receive requests. Call this function only once in every thread.
 <br/>
 
+
+
 **Http.accept**()\
 This function is blocking and is used to wait for the next request on the current thread. When a request is sent to the thread by the underlying FCGI library the execution continues.
 
