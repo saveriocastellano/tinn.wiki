@@ -1,6 +1,7 @@
 
 * [Javascript API](https://github.com/saveriocastellano/tinn/wiki/Javascript-API)
     * [HTTP module](https://github.com/saveriocastellano/tinn/wiki/HTTP-module)
+    * [OS module](https://github.com/saveriocastellano/tinn/wiki/OS-module)
     * Log module
     * Redis module
     * Redis cluster module
