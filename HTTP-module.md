@@ -3,7 +3,6 @@ This module is based on CURL and FCGI++ libraries and provides the following fun
 * sending external HTTP request (via CURL)
 &nbsp;  
 &nbsp;  
-&nbsp;  
 
 **Http.openSocket**(_string addr_)\
 Creates the listening socket for FCGI connections. Call this function only once in the main thread.
