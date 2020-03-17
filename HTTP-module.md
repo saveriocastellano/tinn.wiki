@@ -113,7 +113,12 @@ The value for this parameter can be either a string or an array. The array form 
 `timeout`: connection timeout in seconds (defaults to 60 seconds)  
 
 ```sh
-var res = Http.request(["http://myserver","myproxy:3128"], 'POST', ["Content-Type": application/x-www-form-urlencoded"], "my body", 10);
+var res = Http.request(
+    ["http://myserver","myproxy:3128"], 
+    'POST', 
+    ["Content-Type": application/x-www-form-urlencoded"], 
+    "key=value", 
+    10);
 ```
 
 &nbsp;  
