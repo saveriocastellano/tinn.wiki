@@ -6,12 +6,16 @@ Returns the size of the file in bytes or `-1` is the file is not found.
 Returns the current-working-directory.
 &nbsp;  
 &nbsp;  
+**OS.unlink**(_string path)\
+Removes the file specified in `path`. Returns `0` on success and `-1` on failure.
+&nbsp;  
+&nbsp;  
 **OS.mkdir**(_string path_)\
 Creates the directory specified in `path` or returns `-1` on failures.
 &nbsp;  
 &nbsp;  
-**OS.mkdir**(_string path_)\
-Creates the directory specified in `path`. Returns `0` on success and `-1` on failure.
+**OS.rmdir**(_string path_)\
+Removes the directory specified in `path`. Returns `0` on success and `-1` on failure.
 &nbsp;  
 &nbsp;  
 **OS.mkpath**(_string path_)\
@@ -22,17 +26,20 @@ Creates the directory three specified in `path`. Returns `0` on success and `-1`
 Returns an array with all files in the directory specified in `path`. If `ext` is given then only the files ending with `ext` are returned.
 &nbsp;  
 &nbsp;  
-**OS.isFileAndReadable**(_string path)\
+**OS.isFileAndReadable**(_string path_)\
 Returns `true` is the file specified in `path` exists and is readable (`path` exists and it is a file).
 &nbsp;  
 &nbsp;  
-**OS.isDirAndReadable**(_string path)\
+**OS.isDirAndReadable**(_string path_)\
 Returns `true` is the directory scpecified `path` exists and is readable (`path` exists and it is a directory).
 &nbsp;  
 &nbsp;  
-**OS.unlink**(_string path)\
-Removes the file specified in `path`. Returns `0` on success and `-1` on failure.
+**OS.readFile**(_string path_)\
+Returns the file specified in `path` and returns its content in a string.
 &nbsp;  
 &nbsp;  
-
+**OS.writeFile**(_string path, string content_)\
+Writes `content` into the file specified in `path`.
+&nbsp;  
+&nbsp;  
 
