@@ -6,7 +6,7 @@ Returns the size of the file in bytes or `-1` is the file is not found.
 Returns the current-working-directory.
 &nbsp;  
 &nbsp;  
-**OS.unlink**(_string path)\
+**OS.unlink**(_string path_)\
 Removes the file specified in `path`. Returns `0` on success and `-1` on failure.
 &nbsp;  
 &nbsp;  
@@ -66,12 +66,25 @@ OS.writeBytes(fd, [5, 10, 20]);
 &nbsp;  
 &nbsp;  
 **OS.writeBytes**(_integer fd, array bytes_)\
-Write `bytes` to the file descriptor identified by `fd`.  
+Writes `bytes` to the file descriptor identified by `fd`.  
 The following example shows how to open a binary file for writing and writing an array of bytes to it:  
 ```sh
 var fd = OS.fopen("file.txt", "wb");
 OS.writeBytes(fd, [5, 10, 20]);
 ```   
+&nbsp;  
+&nbsp;  
 **OS.readBytes**(_integer fd, integer count_)\
 Reads `count` bytes from the file descriptor identified by `fd` and returns them in an array.  
 Depending on the current offset, the size of the file and the value of `count` the number of bytes returned in the array might be lower than the requested count if the end of the file is reached.
+&nbsp;  
+&nbsp;  
+**OS.writesString**(_integer fd, string text_)\
+Writes `text` to the file descriptor identified by `fd`.  
+&nbsp;  
+&nbsp;  
+**OS.readString**(_integer fd, integer count_)\
+Reads a string of length `count` from the file descriptor identified by `fd`.  
+Depending on the current offset, the size of the file and the value of `count` the length of the string returned might be lower than the requested count if the end of the file is reached. 
+&nbsp;  
+&nbsp;  
