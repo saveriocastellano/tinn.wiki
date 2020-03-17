@@ -110,6 +110,7 @@ The value for this parameter can be either a string or an array. The array form 
 
 `timeout`: connection timeout in seconds (defaults to 60 seconds)  
 &nbsp;
+
 The following example shows a HTTP POST request, using a proxy and specifying a 10 seconds timeout:
 
 ```sh
