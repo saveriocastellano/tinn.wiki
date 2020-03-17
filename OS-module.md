@@ -3,7 +3,7 @@ Returns the size of the file in bytes or `-1` is the file is not found.
 &nbsp;  
 &nbsp;  
 **OS.lastModifiedTime**(_string path_)\
-Returns the last modified time of the file specified by `path` as a UNIX timestamp. 
+Returns the last modified time of the file specified by `path` as a UNIX timestamp.  
 &nbsp;  
 &nbsp;
 **OS.unlink**(_string path_)\
