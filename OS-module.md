@@ -42,4 +42,3 @@ Returns the file specified in `path` and returns its content in a string.
 Writes `content` into the file specified in `path`.
 &nbsp;  
 &nbsp;  
-
