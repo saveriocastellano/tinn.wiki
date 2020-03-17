@@ -86,7 +86,6 @@ var ip = Http.getParam('REMOTE_ADDR');
 &nbsp;  
 &nbsp;  
 
-
 **Http.getRequestBody**()\
 This function returns the request body (as a string) for POST requests.
 &nbsp;  
