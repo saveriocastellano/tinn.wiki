@@ -42,3 +42,12 @@ Returns the file specified in `path` and returns its content in a string.
 Writes `content` into the file specified in `path`.
 &nbsp;  
 &nbsp;  
+**OS.fopen**(_string path, string mode_)\
+Opens the file specified in `path` with the requested access `mode`. The access mode accepts the same flags as the C fopen function ('r' for reading, 'w' for writing, 'r+' for read and write, etc.).\
+Returns an `integer` that represent the file descriptor.\
+The follwing examples shows how to open a file for read and write:\
+```sh
+var fd = OS.fopen("file.txt", "r+");
+```
+&nbsp;  
+&nbsp;  
