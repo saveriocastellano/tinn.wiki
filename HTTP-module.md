@@ -31,7 +31,7 @@ This function is blocking and is used to wait for the next request on the curren
 
 
 **Http.print**(_string buf_)\
-Write _buf_ to the response buffer. Use this to write your HTTP response.
+Writes _buf_ to the response buffer. Use this to write your HTTP response.
 &nbsp;  
 &nbsp;  
 
