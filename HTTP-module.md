@@ -63,10 +63,22 @@ What parameters are available depends on how the HTTP frontend is configured. A 
         fastcgi_param  SERVER_NAME        $server_name;
 ```
 According to the above configuration you can get the querytring of the request by doing:
-
 ```sh
 var qstr = Http.getParam('QUERY_STRING');
 ```
+You get the HTTP method of the request by doing:
+```sh
+var method = Http.getParam('REQUEST_METHOD');
+```
+You get the full requested URL by doing:
+```sh
+var url = Http.getParam('REQUEST_URI');
+```
+You get the full requested URL by doing:
+```sh
+var ip= Http.getParam('REMOTE_ADDR');
+```
+
 &nbsp;  
 &nbsp;  
 
