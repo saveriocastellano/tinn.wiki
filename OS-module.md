@@ -2,10 +2,10 @@
 Returns the size of the file in bytes or `-1` is the file is not found.
 &nbsp;  
 &nbsp;  
-**OS.cwd**()\
-Returns the current-working-directory.
+**OS.lastModifiedTime**(_string path_)\
+Returns the last modified time of the file specified by `path` as a UNIX timestamp. 
 &nbsp;  
-&nbsp;  
+&nbsp;
 **OS.unlink**(_string path_)\
 Removes the file specified in `path`. Returns `0` on success and `-1` on failure.
 &nbsp;  
@@ -83,4 +83,24 @@ Depending on the current offset, the size of the file and the value of `count` t
 Closes the file identified by the file descriptor `fd`.   
 &nbsp;  
 &nbsp;  
-
+**OS.cwd**()\
+Returns the current-working-directory.
+&nbsp;  
+&nbsp;  
+**OS.gethostname**()\
+Returns the hostname of the current machine.
+&nbsp;  
+&nbsp;  
+**OS.sleep**(_integer milliseconds_)\
+Pauses the execution of the current worker for the requested amount of milliseconds.
+&nbsp;  
+&nbsp;  
+**OS.getEnv**(_string name, string defaultValue_)\
+Gets the value of the environment variable identified by `name` and returns its value as a string.  
+If `defaultValue` is provided then when no such variable is found `defaultValue` is returned. 
+&nbsp;  
+&nbsp;  
+**OS.setEnv**(_string name, string value_)\
+Sets the value of the environment variable identified by `name`. 
+&nbsp;  
+&nbsp;  
