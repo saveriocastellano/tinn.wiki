@@ -101,8 +101,7 @@ Sends a HTTP request.
 &nbsp;
 
 `url`: url of the request\
-The value for this parameter can be either a string or an array. The array form allows specifying a proxy to be used to send out the request. In this case the array must containg two string arguments: first argument is the URL and second argument is the proxy address (in the _ip:port_ form)
-
+The value for this parameter can be either a string or an array. The array form allows specifying a proxy to be used to send out the request. In this case the array must containg two string arguments: first argument is the URL and second argument is the proxy address (in the _ip:port_ form).
 
 `method`: HTTP method (POST, GET)  
 
@@ -111,6 +110,7 @@ The value for this parameter can be either a string or an array. The array form 
 `body`: request body (only for POST requests)  
 
 `timeout`: connection timeout in seconds (defaults to 60 seconds)  
+The following example shows a HTTP POST request, using a proxy and specifying a 10 seconds timeout:
 
 ```sh
 var res = Http.request(
