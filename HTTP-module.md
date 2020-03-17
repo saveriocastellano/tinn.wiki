@@ -91,13 +91,19 @@ var ip = Http.getParam('REMOTE_ADDR');
 This function returns the request body (as a string) for POST requests.
 &nbsp;  
 &nbsp;  
+
 **Http.closeSocket**()\
 Closes the FCGI socket.
 &nbsp;  
 &nbsp;  
 
-**Http.request**(_string url, string method, array headers, string body, int timeout_)\
-Sends a HTTP request.
+**Http.request**(_string url, string method, array headers, string body, [int timeout]_)\
+Sends a HTTP request.\
+`url`: url of the request
+`method`: HTTP method (POST, GET)
+`headers`: array of strings containing the HTTP request that must be sent with the request
+`body`: request body (only for POST requests)
+`timeout`: connection timeout in seconds (defaults to 60 seconds)
 &nbsp;  
 &nbsp;  
 
