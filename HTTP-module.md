@@ -98,7 +98,8 @@ Closes the FCGI socket.
 
 **Http.request**(_string url, string method, array headers, string body, [int timeout]_)\
 Sends a HTTP request.  
-&nbsp;
+&nbsp; 
+
 `url`: url of the request\
 The value for this parameter can be either a string or an array. The array form allows specifying a proxy to be used to send out the request. In this case the array must contain two string arguments: first argument is the URL and second argument is the proxy address (in the _ip:port_ form).
 
