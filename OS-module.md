@@ -52,7 +52,8 @@ var fd = OS.fopen("file.txt", "r+");
 &nbsp;  
 &nbsp;  
 **OS.fseek**(_integer fd, integer offset_)\
-Sets the internal write/read cursor of the file descriptor identified by `fd` to the specified `offset`.   
+Sets the internal write/read cursor of the file descriptor identified by `fd` to the specified `offset`.  
+After executing `seek` all subsequent read/write operations are relative to the `offset` that was set.  
 &nbsp;  
 &nbsp;  
 **OS.writeBytes**(_integer fd, array bytes_)\
@@ -64,3 +65,13 @@ OS.writeBytes(fd, [5, 10, 20]);
 ```   
 &nbsp;  
 &nbsp;  
+**OS.writeBytes**(_integer fd, array bytes_)\
+Write `bytes` to the file descriptor identified by `fd`.  
+The following example shows how to open a binary file for writing and writing an array of bytes to it:  
+```sh
+var fd = OS.fopen("file.txt", "wb");
+OS.writeBytes(fd, [5, 10, 20]);
+```   
+**OS.readBytes**(_integer fd, integer count_)\
+Reads `count` bytes from the file descriptor identified by `fd` and returns them in an array.  
+Depending on the current offset, the size of the file and the value of `count` the number of bytes returned in the array might be lower than the requested count if the end of the file is reached.
