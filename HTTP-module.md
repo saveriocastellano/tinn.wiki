@@ -11,7 +11,8 @@ Creates the listening socket for FCGI connections. Call this function only once 
 `_addr_` is a string that set the host/ip and port to listen to (e.g. '127.0.0.1:8200')
 &nbsp;  
 &nbsp;  
-
+### NOTE FOR WINDOWS USERS ###
+X
 
 
 **Http.init**()\
@@ -76,7 +77,7 @@ var url = Http.getParam('REQUEST_URI');
 ```
 You get the full requested URL by doing:
 ```sh
-var ip= Http.getParam('REMOTE_ADDR');
+var ip = Http.getParam('REMOTE_ADDR');
 ```
 
 &nbsp;  
