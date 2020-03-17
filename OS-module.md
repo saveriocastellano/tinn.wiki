@@ -19,6 +19,20 @@ Creates the directory three specified in `path`. Returns `0` on success and `-1`
 &nbsp;  
 &nbsp;  
 **OS.listDir**(_string path, [string ext]_)\
-Returns all files in the directory specified in `path`. If `ext` is given the only the files ending with `ext` are returned.
+Returns an array with all files in the directory specified in `path`. If `ext` is given then only the files ending with `ext` are returned.
 &nbsp;  
 &nbsp;  
+**OS.isFileAndReadable**(_string path)\
+Returns `true` is the file specified in `path` exists and is readable (`path` exists and it is a file).
+&nbsp;  
+&nbsp;  
+**OS.isDirAndReadable**(_string path)\
+Returns `true` is the directory scpecified `path` exists and is readable (`path` exists and it is a directory).
+&nbsp;  
+&nbsp;  
+**OS.unlink**(_string path)\
+Removes the file specified in `path`. Returns `0` on success and `-1` on failure.
+&nbsp;  
+&nbsp;  
+
+
