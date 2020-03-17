@@ -51,3 +51,16 @@ var fd = OS.fopen("file.txt", "r+");
 ```
 &nbsp;  
 &nbsp;  
+**OS.fseek**(_integer fd, integer offset_)\
+Sets the internal write/read cursor of the file descriptor identified by `fd` to the specified `offset`.   
+&nbsp;  
+&nbsp;  
+**OS.writeBytes**(_integer fd, array bytes_)\
+Write `bytes` to the file descriptor identified by `fd`.  
+The following example shows how to open a binary file for writing and writing an array of bytes to it:  
+```sh
+var fd = OS.fopen("file.txt", "wb");
+OS.writeBytes(fd, [5, 10, 20]);
+```   
+&nbsp;  
+&nbsp;  
