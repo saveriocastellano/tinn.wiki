@@ -42,7 +42,6 @@ Call this when you have done writing the response. This function closes the resp
 &nbsp;  
 
 
-
 **Http.getParam**(_string param, [string defaultValue_])\
 Use this function to read request attributes that NGINX (or whatever other HTTP frontend you are using) passes
 to FCGI. \
@@ -92,6 +91,14 @@ var ip = Http.getParam('REMOTE_ADDR');
 This function returns the request body (as a string) for POST requests.
 &nbsp;  
 &nbsp;  
+**Http.closeSocket**()\
+Closes the FCGI socket.
+&nbsp;  
+&nbsp;  
 
+**Http.request**(_string url, string method, array headers, string body, int timeout_)\
+Sends a HTTP request.
+&nbsp;  
+&nbsp;  
 
 
