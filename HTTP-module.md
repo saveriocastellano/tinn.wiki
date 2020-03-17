@@ -11,8 +11,7 @@ Creates the listening socket for FCGI connections. Call this function only once 
 `_addr_` is a string that set the host/ip and port to listen to (e.g. '127.0.0.1:8200')
 &nbsp;  
 &nbsp;  
-*_NOTE FOR WINDOWS USERS_*: 
-X
+*_NOTE FOR WINDOWS USERS_*: The TINN windows package comes with a nginx executable (\nginx directory) which can be used to quickly run TINN based http apps. Under windows the TINN `.init.js` rewrap `Http.openSocket` and the rewrapped version takes care of starting/stopping NGINX. So basically when calling `Http.openSocket` a NGINX server is automatically started and configured to point to the FCGI port specified in the `Http.openSocket` call (the automatic generation of the NGINX configuration file is based on a template located in \nginx\nginx.conf.tpl). 
 
 
 **Http.init**()\
