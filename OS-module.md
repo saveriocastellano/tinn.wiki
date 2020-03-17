@@ -32,7 +32,7 @@ Returns `true` is the file specified in `path` exists and is readable (`path` ex
 &nbsp;  
 **OS.isDirAndReadable**(_string path_)\
 Returns `true` is the directory scpecified `path` exists and is readable (`path` exists and it is a directory).
-&nbsp;  
+&nbsp;
 &nbsp;  
 **OS.readFile**(_string path_)\
 Returns the file specified in `path` and returns its content in a string.
