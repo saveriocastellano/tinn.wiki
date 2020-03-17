@@ -100,7 +100,10 @@ Closes the FCGI socket.
 Sends a HTTP request.  
 &nbsp;
 
-`url`: url of the request  
+`url`: url of the request\
+`url` can be either a string or an array. The array form allows specifying a proxy for to be used to send out the request.\
+In this case the array must containg two string arguments: first argument is the URL and second argument is the proxy address (in the _ip:port_ form)
+
 
 `method`: HTTP method (POST, GET)  
 
