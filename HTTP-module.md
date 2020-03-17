@@ -1,5 +1,5 @@
 This module is based on CURL and FCGI++ libraries and provides the following functionalities:
-* web server (via FCGI)
+* web server (based on FCGI)
 * sending external HTTP request (via CURL)
 &nbsp;  
 &nbsp;  
