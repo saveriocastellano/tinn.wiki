@@ -15,52 +15,8 @@ Log.init("conf/Log4cxxConfig.xml");
 Write `text` in the logfile with `INFO` log level.  
 If no `logger` name is provided then the default logger (root logger) is used and according to the default configuration the text will be logged to `log/tinn.log`.  
 By providing a `logger` name it is possible to log to a different log files other than the default one. This can be done by associating a specific appender to the logger in the configuration file.  
-The following configuration XML defines two appenders, one for the root logger logging in `log/tinn.log` and one for a logger called `mylogger` logging in `log/mylogger.log`:
-```sh
-<?xml version="1.0" encoding="UTF-8" ?>
- <log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
- <appender name="RollingAppender" class="org.apache.log4j.rolling.RollingFileAppender">
-       <param name="File" value="./log/tinn.log" />
-       <param name="DatePattern" value="'.'yyyy-MM-dd" />
-	<param name="MaxBackupIndex" value="2" />
-	<param name="MaxFileSize" value="10GB" />
- 	<rollingPolicy class="org.apache.log4j.rolling.TimeBasedRollingPolicy">
-		<param name="FileNamePattern" value="./log/tinn.%d{yyyy-MM-dd}.log" />
-                <param name="MaxFileSize" value="10GB" />
-		<param name="MaxBackupIndex" value="10" />
-	</rollingPolicy>
-       <layout class="org.apache.log4j.PatternLayout">
-          <param name="ConversionPattern" value="[%p] %d %m%n"/>          
-       </layout>
-  </appender>
-
-  <appender name="RollingAppender" class="org.apache.log4j.rolling.RollingFileAppender">
-       <param name="File" value="./log/mylogger.log" />
-       <param name="DatePattern" value="'.'yyyy-MM-dd" />
-	<param name="MaxBackupIndex" value="2" />
-	<param name="MaxFileSize" value="10GB" />
- 	<rollingPolicy class="org.apache.log4j.rolling.TimeBasedRollingPolicy">
-		<param name="FileNamePattern" value="./log/mylogger.%d{yyyy-MM-dd}.log" />
-                <param name="MaxFileSize" value="10GB" />
-		<param name="MaxBackupIndex" value="10" />
-	</rollingPolicy>
-       <layout class="org.apache.log4j.PatternLayout">
-          <param name="ConversionPattern" value="[%p] %d %m%n"/>          
-       </layout>
-  </appender>
- 
-  <mylogger>
-        <priority value="all" />
-        <appender-ref ref="RollingAppenderMyLogger"/>
-  </mylogger>
-
-  
-  <root>
-        <priority value="all" />
-        <appender-ref ref="RollingAppender"/>
-  </root>
- </log4j:configuration>
-```
+The script `examples/twologfiles.js` that comes with TINN uses the `examples/Log4cxxConfig_two_logfiles.xml` configuration file and shows how to define and use two different logfiles, one for the root logger and one for a custom logger.  
+This is the content of `examples/twologfiles.js`:       
 ```sh
 Log.init("examples/Log4cxxConfig_two_logfiles.xml");
 Log.info("this will be logged to mylogger.log", "mylogger");
