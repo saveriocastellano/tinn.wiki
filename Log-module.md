@@ -24,4 +24,13 @@ Log.info("this will be logged to tinn.log");
 ```
 &nbsp;  
 &nbsp;
-info
+**Log.warn**(_string text, [string logger]_)\
+Same as `Log.info` but it writes log entries with the `WARN` log level.
+&nbsp;  
+&nbsp;
+**Log.debug**(_string text, [string logger]_)\
+Same as `Log.info` but it writes log entries with the `DEBUG` log level.
+&nbsp;  
+&nbsp;
+
+
