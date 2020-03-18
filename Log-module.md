@@ -10,7 +10,7 @@ The following code shows how to initialize the log module using the default conf
 ```sh
 Log.init("conf/Log4cxxConfig.xml");
 ```
-&nbsp;  
+&nbsp;
 &nbsp;
 **Log.info**(_string text, [string logger]_)\
 Write `text` in the logfile with `INFO` log level.  
