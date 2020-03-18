@@ -1,5 +1,5 @@
 
-The `Log` module is based on the log4cxx library and therefore loggers can be configured in the same way and support the same functionality brought by log4cxx.  
+The `Log` module is based on the log4cxx library (c++ port of the popular log4j Java logging library) and therefore loggers can be configured in the same way and support the same functionality brought by log4cxx/log4j.  
 
 **Log.init**(_string configPath_)\
 Initializes the log module using the provided configuration file. This file must be a valid log4cxx\log4j configuration XML.  
