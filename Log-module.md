@@ -43,7 +43,8 @@ Same as `Log.info` but it writes log entries with the `FATAL` log level.
 &nbsp;  
 **Log.setLevel**(_integer level, [string logger]_)\
 Sets the log level to the value provided.  
-Log levels are ordered integer numbers that define the severity/importance of log entries. Once a specific level is set, then all log calls with a lower level will be ignored and the corresponding log entries will not be logged in the file.  
+If no `logger` is provided then the log level is set on the root logger.  
+Log levels are ordered integer numbers that define the severity/importance of log entries. Once a specific level is set, then all log calls with a lower level will be ignored and the corresponding log entries will not be logged to the file.  
 The following constants are available:  
 - Log.ALL
 - Log.TRACE
@@ -52,7 +53,7 @@ The following constants are available:
 - Log.WARN
 - Log.ERROR
 - Log.FATAL
-- Log.OFF
+- Log.OFF  
 By default the log level is set to `DEBUG`.  
 The following code sets the log level to `INFO`, this results in all entries with levels `TRACE` and `DEBUG` to be filtered out:  
 ```sh
