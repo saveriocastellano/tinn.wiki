@@ -4,8 +4,8 @@ Returns the size of the file in bytes or `-1` is the file is not found.
 &nbsp;  
 **OS.lastModifiedTime**(_string path_)\
 Returns the last modified time of the file specified by `path` as a UNIX timestamp.  
-&nbsp;
-&nbsp;
+&nbsp;  
+&nbsp;  
 **OS.unlink**(_string path_)\
 Removes the file specified in `path`. Returns `0` on success and `-1` on failure.
 &nbsp;  
