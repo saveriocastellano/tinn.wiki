@@ -62,7 +62,9 @@ The following configuration XML defines two appenders, one for the root logger l
  </log4j:configuration>
 ```
 ```sh
-Log.init("examples/Log4cxxConfig_two_logfiles.xml")
+Log.init("examples/Log4cxxConfig_two_logfiles.xml");
+Log.info("this will be logged to mylogger.log", "mylogger");
+Log.info("this will be logged to tinn.log");
 ```
 &nbsp;  
 &nbsp;
