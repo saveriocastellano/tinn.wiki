@@ -76,7 +76,6 @@ var fd = OS.fopen("file.txt", "wb");
 OS.writeBytes(fd, [5, 10, 20]);
 ```   
 &nbsp;  
-&nbsp;  
 **OS.readBytes**(_integer fd, integer count_)\
 Reads `count` bytes from the file descriptor identified by `fd` and returns them in an array.  
 Depending on the current offset, the size of the file and the value of `count` the number of bytes returned in the array might be lower than the requested count if the end of the file is reached.
