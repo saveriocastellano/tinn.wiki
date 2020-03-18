@@ -54,6 +54,7 @@ The following constants are available:
 - Log.ERROR
 - Log.FATAL
 - Log.OFF  
+
 By default the log level is set to `DEBUG`.  
 The following code sets the log level to `INFO`, this results in all entries with levels `TRACE` and `DEBUG` to be filtered out:  
 ```sh
