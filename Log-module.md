@@ -62,8 +62,16 @@ Log.setLevel(Log.INFO);
 ```
 &nbsp;  
 &nbsp;  
-**Log.isLevel**(_string text, [string logger]_)\
-...
+**Log.isLevel**(_integer level, [string logger]_)\
+Returns `true|false` indicating whether or not log calls with the specified `level` will be logged to the file.  
+This function is useful because sometimes while in `DEBUG` you may want to log a large object which results in some
+relevant CPU work to serialize it. In this case using `Log.isLevel` makes it possible to prevent the serialization of the object when the log entry will be filtered out because a lavel higher than `DEBUG` is set.  
+In the example below, `largeObj` will be serialized only when log level is set to `DEBUG` or lower:  
+```sh
+var largeObj = {....};
+if (Log.isLevel(Log.DEBUG)) Log.debug("this is how largeObj looks like: " + JSON.stringify(largeObj));
+
+```  
 &nbsp;  
 &nbsp;  
 
