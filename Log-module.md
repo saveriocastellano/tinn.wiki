@@ -15,6 +15,9 @@ Log.init("conf/Log4cxxConfig.xml");
 **Log.info**(_string text, [string logger]_)\
 Write `text` in the logfile with `INFO` log level.  
 If no `logger` name is provided then the default logger (root logger) is used.  
+```sh
+Log.init("examples/Log4cxxConfig_two_logfiles.xml")
+```
 &nbsp;  
 &nbsp;
 info
