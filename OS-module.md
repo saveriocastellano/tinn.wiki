@@ -62,7 +62,6 @@ The following examples shows how to open a file for read and write:
 var fd = OS.fopen("file.txt", "r+");
 ```
 &nbsp;  
-&nbsp;  
 **OS.fseek**(_integer fd, integer offset_)\
 Sets the internal write/read cursor of the file descriptor identified by `fd` to the specified `offset`.  
 After executing `seek` all subsequent read/write operations are relative to the `offset` that was set.  
