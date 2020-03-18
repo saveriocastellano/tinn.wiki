@@ -1,7 +1,7 @@
 **OS.exec**(_array command, [bool close]_)\
-Executes the command whose arguments are specified in the array and returns the resulting output.  
-The `command` array must contains the full path of the command and all arguments that must be passed to it. 
-When the optional argument `close` is provided, this call immediately returns after executing the command, without reading the output.  
+Executes the command whose arguments are specified in the array and returns the resulting output and exit code.   
+The `command` array must contains the full path of the command and all arguments that must be passed to it.  
+ When the optional argument `close` is provided, this call immediately returns after executing the command, without reading the output.  
 The return value is an `object` with two attributes: 
 - `result`: an integer whose value is the exit status of the command(`0` when the command is successful and `1` when the command failed to execute)  
 - `output`: the command output as a string  
