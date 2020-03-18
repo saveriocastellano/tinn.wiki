@@ -13,7 +13,7 @@ Log.init("conf/Log4cxxConfig.xml");
 &nbsp;  
 **Log.info**(_string text, [string logger]_)\
 Write `text` in the logfile with `INFO` log level.  
-If no `logger` name is provided then the default logger (root logger) is used.  
+If no `logger` name is provided then the default logger (root logger) is used and according to the default configuration the text will be logged to `log/tinn.log`.  
 ```sh
 Log.init("examples/Log4cxxConfig_two_logfiles.xml")
 ```
