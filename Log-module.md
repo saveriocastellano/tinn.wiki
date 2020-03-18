@@ -60,8 +60,6 @@ The following code sets the log level to `INFO`, this results in all entries wit
 ```sh
 Log.setLevel(Log.INFO);
 ```
-&nbsp;  
-&nbsp;  
 **Log.isLevel**(_integer level, [string logger]_)\
 Returns `true|false` indicating whether or not log calls with the specified `level` will be logged to the file.  
 This function is useful because sometimes while in `DEBUG` you may want to log a large object which results in some
