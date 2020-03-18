@@ -1,7 +1,7 @@
 
 The `Log` module is based on the log4cxx library and therefore loggers can be configured in the same way and support the same functionality brought by log4cxx.  
 
-**OS.init**(_string configPath_)\
+**Log.init**(_string configPath_)\
 Initializes the log module using the provided configuration file. This file must be a valid log4cxx\log4j configuration XML.  
 A default configuration can be found in the `conf\` directory of TINN.      
 The `OS.init` function must be called one time only in the main thread and then once initialized the library can be used accross all threads (log4cxx is thread safe).  
@@ -12,3 +12,7 @@ Log.init("conf/Log4cxxConfig.xml");
 ```
 &nbsp;  
 &nbsp;
+**Log.info**(_string text, [string name]_)\
+&nbsp;  
+&nbsp;
+info
