@@ -69,7 +69,9 @@ relevant CPU work to serialize it. In this case using `Log.isLevel` makes it pos
 In the example below, `largeObj` will be serialized only when log level is set to `DEBUG` or lower:  
 ```sh
 var largeObj = {....};
-if (Log.isLevel(Log.DEBUG)) Log.debug("this is how largeObj looks like: " + JSON.stringify(largeObj));
+if (Log.isLevel(Log.DEBUG)) {
+    Log.debug("this is how largeObj looks like: " + JSON.stringify(largeObj));
+}
 
 ```  
 &nbsp;  
