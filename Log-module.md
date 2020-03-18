@@ -29,6 +29,18 @@ Same as `Log.info` but it writes log entries with the `WARN` log level.
 Same as `Log.info` but it writes log entries with the `DEBUG` log level.
 &nbsp;  
 &nbsp;  
+**Log.error**(_string text, [string logger]_)\
+Same as `Log.info` but it writes log entries with the `ERROR` log level.
+&nbsp;  
+&nbsp;  
+**Log.trace**(_string text, [string logger]_)\
+Same as `Log.info` but it writes log entries with the `TRACE` log level.
+&nbsp;  
+&nbsp;  
+**Log.fatal**(_string text, [string logger]_)\
+Same as `Log.info` but it writes log entries with the `FATAL` log level.
+&nbsp;  
+&nbsp;  
 
 
 
