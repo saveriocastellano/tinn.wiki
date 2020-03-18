@@ -10,7 +10,6 @@ The following code shows how to initialize the log module using the default conf
 ```sh
 Log.init("conf/Log4cxxConfig.xml");
 ```
-&nbsp;  
 **Log.info**(_string text, [string logger]_)\
 Write `text` in the logfile with `INFO` log level.  
 If no `logger` name is provided then the default logger (root logger) is used and according to the default configuration the text will be logged to `log/tinn.log`.  
@@ -22,8 +21,6 @@ Log.init("examples/Log4cxxConfig_two_logfiles.xml");
 Log.info("this will be logged to mylogger.log", "mylogger");
 Log.info("this will be logged to tinn.log");
 ```
-&nbsp;  
-&nbsp;
 **Log.warn**(_string text, [string logger]_)\
 Same as `Log.info` but it writes log entries with the `WARN` log level.
 &nbsp;  
