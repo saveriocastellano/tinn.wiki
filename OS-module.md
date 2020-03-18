@@ -10,7 +10,6 @@ The following examples executes `grep nginx` to get the PID of the nginx process
 var pid = OS.exec(["/usr/bin/pgrep", "nginx"]).output;
 ```  
 &nbsp;  
-&nbsp;  
 **OS.filesize**(_string path_)\
 Returns the size of the file in bytes or `-1` is the file is not found.
 &nbsp;  
