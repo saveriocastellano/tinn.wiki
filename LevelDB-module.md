@@ -37,7 +37,6 @@ LevelDB.put(db, "mykey", "myval");
 
 print("The value of 'mykey' is: " + LevelDB.get(db, "mykey"));
 ```
-
 &nbsp;  
 &nbsp;  
 **LevelDB.put**(_integer dbHandle, string key, string value_)\
