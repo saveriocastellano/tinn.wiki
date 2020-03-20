@@ -27,6 +27,18 @@ SSDB.connect([
       [["192.168.0.107", 8888], ["192.168.0.108", 8888]]
 ]);
 ```
+The following code shows how to connect to a SSDB cluster made of only one shard with primary and secondary masters (in this case scalability will only be possible by improving the capabilities of the machine the runs the single SSDB instance):
+```sh
+SSDB.connect([
+      [["192.168.0.101", 8888], ["192.168.0.102", 8888]]
+]);
+```
+Finally, the following code shows how to connect to a single SSDB instance (no sharding, no high availabilty and no failover):
+```sh
+SSDB.connect([
+      [["192.168.0.101", 8888]]
+]);
+```
 &nbsp;
 
 **SSDB.pipelinedCommands**(_array commands_)\
