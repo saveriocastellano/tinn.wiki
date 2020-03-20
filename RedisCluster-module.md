@@ -36,17 +36,16 @@ Executes the specified redis command and returns a reply object. The returned ob
 - RedisCluster.REPLY_ERROR: Indicates that there has been an error executing the command  
 
 &nbsp;  
-**RedisCluster.commandArgv**(_array command_)\
-Similar to `Redis.command` but in this case the command specified as an array of strings.  
-This function takes care of encoding every string in the given command in the proper way according to the Redis protocol so that if the string contains spaces then the spaces are not treated as separators of Redis command attributes.  
+**RedisCluster.commandArgv**(_string cmd, string arg1, string arg2, ..., string argN_)\
+Similar to `RedisCluster.command` but in this case the name of the redis command and its arguments must be provided as separated parameters when calling the function.  
+This function takes care of encoding every string parameter in the proper way according to the Redis protocol so that if the string contains spaces then these are not treated as separators of Redis command attributes.  
 This allows setting keys whose value contains one or more spaces without risking that part of the value are interpreted as command attributes.  
-To understand how `Redis.commandArgv` is useful, consider the following example code. The function `storeObjectWithTTL` stores an object with the specified time to live (TTL).  
-If `storeObjectWithTTL`  was based on `Redis.command` rather than `Redis.commandArgv` then the serialized string that represents the object would break the `set` command because of the space in the `name` attribute. By using `Redis.commandArgv` the serialized string is encoded as a single command attribute which includes also the spaces in it.
-
+To understand how `RedisCluster.commandArgv` is useful, consider the following example code. The function `storeObjectWithTTL` stores an object with the specified time to live (TTL).  
+If `storeObjectWithTTL`  was based on `RedisCluster.command` rather than `RedisCluster.commandArgv` then the serialized string that represents the object would break the `set` command because of the space in the `name` attribute. By using `RedisCluster.commandArgv` the serialized string is encoded as a single command attribute which includes also the spaces in it.
 ```sh
 
 function storeObjectWithTTL(obj, key, ttl) {
-    var res = RedisCluster.commandArgv(['set', key, JSON.stringify(obj), 'EX', ''+ttl]);
+    var res = RedisCluster.commandArgv('set', key, JSON.stringify(obj), 'EX', ''+ttl);
     return (res.type == RedisCluster.REPLY_STATUS && res.string == 'OK');
 }
 
