@@ -10,7 +10,7 @@ Closes the connection to the redis server.
 &nbsp;  
 &nbsp;  
 **Redis.command**(_string command_)\
-Executes the specified redis commands and returns a reply object. The returned object has a `type` property that represents the type of reply returned by redis. The possible values for `type` are represented by the following constants:  
+Executes the specified redis command and returns a reply object. The returned object has a `type` property that represents the type of reply returned by redis. The possible values for `type` are represented by the following constants:  
 - Redis.REPLY_STRING: String reply. In this case the reply object has a `string` property that carries the returned string value
 - Redis.REPLY_ARRAY: Array reply. In this case the reply object has a `elements` property that carries the returned array. Each item in the `elements` array is an object that has the same structure as the parent reply object (e.g. if an array of strings is returned then each item in the array is an object with two properties: `type` set to Redis.REPLY_STRING and `string` set to the value of the element) 
 - Redis.REPLY_INTEGER: Intger reply. In this case the reply object has a `integer` property that carries the returned integer value
