@@ -29,7 +29,7 @@ SSDB.pipelinedCommands(commands);
 **SSDB.request**(_array command_)\
 &nbsp;  
 &nbsp;  
-**SSDB.nodeRequest**(_array command_)\
+**SSDB.nodeRequest**(_integer noid, array command_)\
 &nbsp;  
 &nbsp;  
 **SSDB.nodeId**(_string key_)\
