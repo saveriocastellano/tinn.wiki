@@ -45,7 +45,7 @@ storeObjectWithTTL(myFriend, 'friend:'+myFriend.id, 60);
 &nbsp;  
 &nbsp;  
 **Redis.getReply**()\
-Gets the reply object for the next command that has been executed through a pipeline (see `*Redis.appendCommand`). 
+Gets the reply object for the next command that has been executed through a pipeline (see `Redis.appendCommand`). 
 &nbsp;  
 &nbsp;  
 **Redis.appendCommand**(_string command_)\
