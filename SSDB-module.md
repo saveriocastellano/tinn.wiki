@@ -3,7 +3,7 @@ By design the module is NOT thread safe, therefore each worker must establish it
 SSDB does not have have full cluster support like Redis, but it allows a node to be replicated by one or more copies of it. Replication in SSDB comes with two modes: `SYNC` or `MIRROR`.  
 This SSDB module makes it possible to use multiple instances of SSDB as a cluster. The resulting cluster provides:
 
-- scaling through a sharding strategy: the strategy consists in pre-sharding data. This basically means deciding upfront to split data accross N shards (or parts),  with each shard being managed by a single SSDB instance. Splitting the data across the N shards with a k-v database like SSDB is easy: because every commands operates on a specific key then one can just implement a simple key hashing strategy to map each key to one shard (for instance with N shards one can compute the ID of the shard for a key by doing the crc16 of the key and then compute the modulo N of the result). 
+- scaling through a sharding strategy: the strategy consists in pre-sharding data. This basically means deciding upfront to split data accross N shards (or parts),  with each shard being managed by a single SSDB instance. Splitting the data across the N shards with a k-v database like SSDB is easy: because every commands operates on a specific key then one can just implement a simple key hashing strategy to map each key to one of the shards (for instance with N shards one can compute the ID of the shard for a key by doing the crc16 of the key and then compute the modulo N of the result). 
 - high availability:
 - failover: 
 
