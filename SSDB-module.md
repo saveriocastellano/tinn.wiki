@@ -35,6 +35,15 @@ SSDB.connect([
 ]);
 ```
 &nbsp;
+**SSDB.request**(_array command_)\
+Executes `command` and returns the result. All elements in `command` must be strings, the first element is the name of the command, the second name is the key and all other elements are the command arguments.  
+```sh
+SSDB.request(["set", "mykey", "myvalue"]);
+SSDB.request(["zset", "mysortedset", "myvalue", "1000"]);
+
+```
+&nbsp;  
+&nbsp;  
 
 **SSDB.pipelinedCommands**(_array commands_)\
 x
@@ -50,12 +59,10 @@ var commands = [
 SSDB.pipelinedCommands(commands);
 ```
 
-**SSDB.request**(_array command_)\
-&nbsp;  
-&nbsp;  
 **SSDB.nodeRequest**(_integer id, array command_)\
 &nbsp;  
-&nbsp;  
+&nbsp; 
+ 
 **SSDB.nodeId**(_string key_)\
 Returns the ID (index) of the node in charge for `key`.
 &nbsp;  
