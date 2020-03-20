@@ -14,7 +14,7 @@ Executes the specified redis command and returns a reply object. The returned ob
 - Redis.REPLY_STRING: String reply. In this case the reply object has a `string` property that carries the returned string value
 - Redis.REPLY_ARRAY: Array reply. In this case the reply object has a `elements` property that carries the returned array. Each item in the `elements` array is an object that has the same structure as the parent reply object (e.g. if an array of strings is returned then each item in the array is an object with two properties: `type` set to Redis.REPLY_STRING and `string` set to the value of the element) 
 - Redis.REPLY_INTEGER: Integer reply. In this case the reply object has a `integer` property that carries the returned integer value
-- Redis.REPLY_NIL: Null reply. This is the reply type when the requested item was not found
+- Redis.REPLY_NIL: Null reply. This is the reply type when the requested item has not been found
 - Redis.REPLY_STATUS: Commands like `set` that do not return a value return a reply of this type. In this case the reply objact contains a `string` attribute that is set to `OK` is the command was succesful
 - Redis.REPLY_ERROR: Indicates that there has been an error executing the command  
 
