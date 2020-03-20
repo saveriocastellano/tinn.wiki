@@ -24,6 +24,22 @@ Executes the specified redis commands and returns a reply object. The returned o
 Similar to `Redis.command` but in this case the command specified as an array of strings.  
 This function takes care of encoding every string in the given command in the proper way according to the Redis protocol so that if the string contains spaces then the spaces are not treated as separators of Redis command attributes.  
 This allows setting keys whose value contains one or more spaces without risking that part of the value are interpreted as command attributes.
+```sh
+
+function storeObjectWithTTL(obj, key, ttl) {
+    var res = Redis.commandArgv(['set', key, JSON.stringify(obj), 'EX', ''+ttl]);
+    return (res.type == redis.REPLY_STATUS && res.string == 'OK');
+}
+
+var myFriend = {
+     id: 1,
+     age: 20,
+     name: 'Jorge Newman'
+};
+
+storeObjectWithTTL(myFriend, 'friend:'+myFriend.id, 60);
+
+```
 &nbsp;  
 &nbsp;  
 
