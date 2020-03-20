@@ -5,7 +5,7 @@ The following features are supported:
 - deterministic key to hash-slot mapping through hash tags (see [cluster-keyslot](https://redis.io/commands/cluster-keyslot))
 - automatic updating of the cluster topology when new masters are addded, slots are moved from one master to another or when a slave is promoted as master  
 
-This module is NOT thread safe, therefore each worker must establish its own connection to the redis cluster by calling the `connect` function.  
+This module is by design NOT thread safe, therefore each worker must establish its own connection to the redis cluster by calling the `connect` function.  
 &nbsp;  
 
 **RedisCluster.connect**(_array servers_)\
