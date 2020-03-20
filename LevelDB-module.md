@@ -11,6 +11,8 @@ Optionally it is possible to specify LevelDB options by passing `options` as a s
 - error_if_exists: boolean
 - paranoid_checks: boolean
 - write_buffer_size: integer
+- max_open_files: integer
+- block_size: integer
 - block_cache_size: integer
 - block_restart_interval: integer
 - bloom_filter_policy_bits: integer
@@ -19,17 +21,27 @@ Optionally it is possible to specify LevelDB options by passing `options` as a s
 
 For the meaning of each property refer to this page:  
 https://rdrr.io/github/richfitz/rleveldb/man/leveldb_open.html
+```sh
+var options = {
+  compression: true,
+  block_cache_size: (512*1024*1024)
+}
+var db = LevelDB.open("./mydb", options);
+LevelDB.put(db, "mykey", "myval");
+print("The value of 'mykey' is: ' + LevelDB.put(db, "mykey");
+```
+
 &nbsp;  
 &nbsp;  
-**LevelDB.put**(_string key, string value_)\
+**LevelDB.put**(_integer dbHandle, string key, string value_)\
 Write `value` in `key`.
 &nbsp;  
 &nbsp;  
-**LevelDB.read**(_string key_)\
+**LevelDB.read**(_integer dbHandle, string key_)\
 Reads and returns the value in `key`.
 &nbsp;  
 &nbsp;  
-**LevelDB.delete**(_string key_)\
+**LevelDB.delete**(_integer dbHandle, string key_)\
 Deletes the `key` and its content.
 &nbsp; 
 &nbsp;  
