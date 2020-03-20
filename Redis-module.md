@@ -55,13 +55,19 @@ The commands are sent when the first call to `Redis.getReply` is made after the 
 &nbsp;  
 &nbsp;  
 ```sh
+//create a pipeline with 3 commands (none of the commands will be executed yet)
 Redis.appendCommand("set mykey1 10");
 Redis.appendCommand("set mykey2 30");
 Redis.appendCommand("set mykey3 40");
 
-var reply1 = Redis.getReply(); //executes all 3 commands in the pipeline and returns the reply of the first one
-var reply2 = Redis.getReply(); //returns the reply of the second command
-var reply3 = Redis.getReply(); //returns the reply of the third command
+//executes all 3 commands in the pipeline and returns the reply of the first one
+var reply1 = Redis.getReply(); 
+
+//returns the reply of the second command
+var reply2 = Redis.getReply(); 
+
+//returns the reply of the third command
+var reply3 = Redis.getReply(); 
 
 ```
 
