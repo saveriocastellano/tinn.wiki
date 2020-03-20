@@ -21,6 +21,7 @@ var commands = [
       ["set", "key4", "value4"],
       ["set", "key5", "value5"],
 ];
+
 SSDB.pipelinedCommands(commands);
 ```
 
