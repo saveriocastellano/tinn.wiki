@@ -11,8 +11,9 @@ SSDB.connect([
       [["192.168.0.107", 8888],["192.168.0.108", 8888]]
 ]);
 ```
-**SSDB.pipelinedCommands**(_array commands_)\
 
+**SSDB.pipelinedCommands**(_array commands_)\
+x
 ```sh
 var commands = [
       ["set", "key1", "value1"],
