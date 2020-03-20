@@ -15,7 +15,8 @@ Optionally it is possible to specify LevelDB options by passing `options` as a s
 - block_restart_interval: integer
 - bloom_filter_policy_bits: integer
 - compression: boolean
-- cache_size: integer  
+- cache_size: integer
+
 For the meaning of each property refer to this page:  
 https://rdrr.io/github/richfitz/rleveldb/man/leveldb_open.html
 
