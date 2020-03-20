@@ -59,9 +59,9 @@ Redis.appendCommand("set mykey1 10");
 Redis.appendCommand("set mykey2 30");
 Redis.appendCommand("set mykey3 40");
 
-var reply1 = Redis.getReply();
-var reply2 = Redis.getReply();
-var reply3 = Redis.getReply();
+var reply1 = Redis.getReply(); //executes all 3 commands in the pipeline and returns the reply of the first one
+var reply2 = Redis.getReply(); //returns the reply of the second command
+var reply3 = Redis.getReply(); //returns the reply of the third command
 
 ```
 
