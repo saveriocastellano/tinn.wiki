@@ -52,5 +52,3 @@ Reads and returns the value in `key`.
 Deletes the `key` and its content.
 &nbsp; 
 &nbsp;  
-
-
