@@ -23,7 +23,10 @@ Executes the specified redis commands and returns a reply object. The returned o
 **Redis.commandArgv**(_array command_)\
 Similar to `Redis.command` but in this case the command specified as an array of strings.  
 This function takes care of encoding every string in the given command in the proper way according to the Redis protocol so that if the string contains spaces then the spaces are not treated as separators of Redis command attributes.  
-This allows setting keys whose value contains one or more spaces without risking that part of the value are interpreted as command attributes.
+This allows setting keys whose value contains one or more spaces without risking that part of the value are interpreted as command attributes.  
+To understand how `Redis.commandArgv` is useful, consider the following example code. The function `storeObjectWithTTL` stores an object with the specified time to live (TTL).  
+If `storeObjectWithTTL`  was based on `Redis.command` rather than `Redis.commandArgv` then the serialized string that represents the object would break set `set` command because of the space in the `name` attribute. By using `Redis.commandArgv` the serialize string is encoded as a single command attribute which includes also the spaces in it.
+
 ```sh
 
 function storeObjectWithTTL(obj, key, ttl) {
