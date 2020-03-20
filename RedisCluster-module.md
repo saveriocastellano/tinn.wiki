@@ -1,5 +1,9 @@
 This module is based on hiredis and [cpp-hiredis-cluster](https://github.com/shinberg/cpp-hiredis-cluster) libraries and it allows connecting and using a Redis Cluster.  
-
+The following features are supported:
+- automatic discovery of the cluster topology
+- automatic sending of commands to the master node that has right slot corresponding to the key in the command
+- deterministic key to hash-slot mapping through hash tags (see [cluster-keyslot](https://redis.io/commands/cluster-keyslot))
+- automatic updating of the cluster topology when new masters are addded, slots are moved from one master to another or when a slave is promoted as master
 
 **Redis.connect**(_array servers_)\
 Connects to the redis cluster. 
