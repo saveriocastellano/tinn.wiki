@@ -10,11 +10,6 @@ If one starts with 10 shards whose SSDB instances are all deployed ona single ma
 - **high availability and failover**: this is guaranteed by SSDB replication using `MIRROR` mode and having two masters (primary and secondary) for each shard: `MIRROR` replication means that the two masters will always be perfect copies of each other. The SSDB module will always actively use ONLY one of them (initially the primary one). If the primary master becomes unavailable the module will automatically switch to the secondary master (automatic failover) and it will keep using that one until the primary ones comes back and is synced again.
 
 
- 
-
-
-
-
 **SSDB.connect**(_array servers_)\
 Connects to the SSDB cluster. The `servers` parameter is an array where each element represents a shard, and it is itself an array that contains the SSDB servers (primary master, secondary master, etc.) for each shard. Each individual server is also an array of two elements: the host (string) and the port (integer).  
 The following example shows how to connect to a SSDB cluster made of 3 shards, with each shard having a primary 
@@ -27,13 +22,13 @@ SSDB.connect([
       [["192.168.0.107", 8888], ["192.168.0.108", 8888]]
 ]);
 ```
-The following code shows how to connect to a SSDB cluster made of only one shard with primary and secondary masters (in this case scalability will only be possible by improving the capabilities of the machine the runs the single SSDB instance):
+The following code shows how to connect to a SSDB cluster made of only one shard running on two instances (primary and secondary masters for the single shard). In this case scalability will only be possible by improving the capabilities of the machines the runs the SSDB instance:
 ```sh
 SSDB.connect([
       [["192.168.0.101", 8888], ["192.168.0.102", 8888]]
 ]);
 ```
-Finally, the following code shows how to connect to a single SSDB instance (no sharding, no high availabilty and no failover):
+Finally, the following code shows how to connect to a single SSDB instance (no sharding, no high-availabilty and no failover):
 ```sh
 SSDB.connect([
       [["192.168.0.101", 8888]]
