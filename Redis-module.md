@@ -16,12 +16,13 @@ Executes the specified redis commands and returns a reply object. The returned o
 - Redis.REPLY_INTEGER: Intger reply. In this case the reply object has a `integer` property that carries the returned integer value
 - Redis.REPLY_NIL
 - Redis.REPLY_STATUS
-- Redis.REPLY_ERROR
+- Redis.REPLY_ERROR  
 &nbsp;  
 &nbsp;  
 **Redis.commandArgv**(_array command_)\
 Similar to `Redis.command` but in this case the command specified as an array of strings.  
-This function takes care of encoding every string in the given command in the proper way according to the Redis protocol so that if the string contains spaces then the spaces are not treated as separators of Redis command attributes. This allows setting keys whose value contains one or more spaces without risking that part of the value are interpreted as command attributes.
+This function takes care of encoding every string in the given command in the proper way according to the Redis protocol so that if the string contains spaces then the spaces are not treated as separators of Redis command attributes.  
+This allows setting keys whose value contains one or more spaces without risking that part of the value are interpreted as command attributes.
 &nbsp;  
 &nbsp;  
 
