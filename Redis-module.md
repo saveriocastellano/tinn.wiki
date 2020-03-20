@@ -44,5 +44,25 @@ storeObjectWithTTL(myFriend, 'friend:'+myFriend.id, 60);
 ```
 &nbsp;  
 &nbsp;  
+**Redis.getReply**()\
+Gets the reply object for the next command that has been executed through a pipeline (see `*Redis.appendCommand`). 
+&nbsp;  
+&nbsp;  
+**Redis.appendCommand**(_string command_)\
+This function allows using pipelines which basically means sending a batch of commands to the Redis server in a single request.  
+When calling `Redis.appendCommand` the command is not executed, it is just appended to the internal output buffer. Therefore multiple subsequent calls to `Redis.appendCommand` can be made in order to append several commands that will be send altogether in a single request.  
+The commands are sent when the first call to `Redis.getReply` is made after the commands have been appended.
+&nbsp;  
+&nbsp;  
+```sh
+Redis.appendCommand("set mykey1 10");
+Redis.appendCommand("set mykey2 30");
+Redis.appendCommand("set mykey3 40");
+
+var reply1 = Redis.getReply();
+var reply2 = Redis.getReply();
+var reply3 = Redis.getReply();
+
+```
 
 
