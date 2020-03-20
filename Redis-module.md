@@ -17,6 +17,7 @@ Executes the specified redis commands and returns a reply object. The returned o
 - Redis.REPLY_NIL
 - Redis.REPLY_STATUS
 - Redis.REPLY_ERROR  
+
 &nbsp;  
 &nbsp;  
 **Redis.commandArgv**(_array command_)\
