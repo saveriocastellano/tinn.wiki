@@ -11,3 +11,9 @@ Redis clusters are made of N master nodes and N slaves nodes. To use the cluster
 Because individual nodes can fail and become unaivalable, when calling `RedisCluster.connect` it is advised to provide the full list of servers (masters and slaves), this way in case the first node is down the module will automatically used the other nodes to connect to the cluster.
 &nbsp;  
 &nbsp;  
+```sh
+RedisCluster.connect([
+    ["192.168.1.101", 6479],
+    ["192.168.1.102", 6479]
+]);
+```
