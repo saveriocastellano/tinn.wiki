@@ -30,7 +30,7 @@ If `storeObjectWithTTL`  was based on `Redis.command` rather than `Redis.command
 
 function storeObjectWithTTL(obj, key, ttl) {
     var res = Redis.commandArgv(['set', key, JSON.stringify(obj), 'EX', ''+ttl]);
-    return (res.type == redis.REPLY_STATUS && res.string == 'OK');
+    return (res.type == Redis.REPLY_STATUS && res.string == 'OK');
 }
 
 var myFriend = {
