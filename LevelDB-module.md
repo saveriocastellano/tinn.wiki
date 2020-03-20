@@ -20,17 +20,18 @@ Optionally it is possible to specify LevelDB options by passing `options` as a s
 For the meaning of each property refer to this page:  
 https://rdrr.io/github/richfitz/rleveldb/man/leveldb_open.html
 &nbsp;  
-&nbsp; 
+&nbsp;  
 **LevelDB.put**(_string key, string value_)\
 Write `value` in `key`.
 &nbsp;  
-&nbsp; 
+&nbsp;  
 **LevelDB.read**(_string key_)\
 Reads and returns the value in `key`.
 &nbsp;  
-&nbsp; 
+&nbsp;  
 **LevelDB.delete**(_string key_)\
 Deletes the `key` and its content.
-&nbsp;  
 &nbsp; 
+&nbsp;  
+
 
