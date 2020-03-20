@@ -3,7 +3,10 @@ The following features are supported:
 - automatic discovery of the cluster topology
 - automatic sending of commands to the master node that has right slot corresponding to the key in the command
 - deterministic key to hash-slot mapping through hash tags (see [cluster-keyslot](https://redis.io/commands/cluster-keyslot))
-- automatic updating of the cluster topology when new masters are addded, slots are moved from one master to another or when a slave is promoted as master
+- automatic updating of the cluster topology when new masters are addded, slots are moved from one master to another or when a slave is promoted as master  
+
+This module is NOT thread safe, therefore each worker must establish its own connection to the redis server by calling the `connect` function.  
+&nbsp;  
 
 **RedisCluster.connect**(_array servers_)\
 Connects to the redis cluster. 
