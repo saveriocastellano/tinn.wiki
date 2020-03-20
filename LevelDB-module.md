@@ -35,7 +35,7 @@ var db = LevelDB.open("./mydb", options);
 
 LevelDB.put(db, "mykey", "myval");
 
-print("The value of 'mykey' is: " + LevelDB.put(db, "mykey"));
+print("The value of 'mykey' is: " + LevelDB.get(db, "mykey"));
 ```
 
 &nbsp;  
