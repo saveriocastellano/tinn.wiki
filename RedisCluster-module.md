@@ -5,7 +5,7 @@ The following features are supported:
 - deterministic key to hash-slot mapping through hash tags (see [cluster-keyslot](https://redis.io/commands/cluster-keyslot))
 - automatic updating of the cluster topology when new masters are addded, slots are moved from one master to another or when a slave is promoted as master
 
-**Redis.connect**(_array servers_)\
+**RedisCluster.connect**(_array servers_)\
 Connects to the redis cluster. 
 Redis clusters are made of N master nodes and N slaves nodes. To use the cluster it is sufficient to connect to just one of these nodes. By means of `ASK` and `MOVE` this modules takes care of connecting to all other nodes when commands are requested. When a master node goes down, its slave gets automatically promoted as master and the module automatically updates itself to reflect the new cluster state.  
 Because individual nodes can fail and become unaivalable, when calling `RedisCluster.connect` it is advised to provide the full list of servers (masters and slaves), this way in case the first node is down the module will automatically used the other nodes to connect to the cluster.  
@@ -22,17 +22,17 @@ RedisCluster.connect([
 ```
 &nbsp;  
 &nbsp;  
-**Redis.command**(_string command_)\
+**RedisCluster.command**(_string command_)\
 Executes the specified redis command and returns a reply object. The returned object has a `type` property that represents the type of reply returned by redis. The possible values for `type` are represented by the following constants:  
-- Redis.REPLY_STRING: String reply. In this case the reply object has a `string` property that carries the returned string value
-- Redis.REPLY_ARRAY: Array reply. In this case the reply object has a `elements` property that carries the returned array. Each item in the `elements` array is an object that has the same structure as the parent reply object (e.g. if an array of strings is returned then each item in the array is an object with two properties: `type` set to Redis.REPLY_STRING and `string` set to the value of the element) 
-- Redis.REPLY_INTEGER: Integer reply. In this case the reply object has a `integer` property that carries the returned integer value
-- Redis.REPLY_NIL: Null reply. This is the reply type when the requested item has not been found
-- Redis.REPLY_STATUS: Commands like `set` that do not return a value return a reply of this type. In this case the reply objact contains a `string` attribute that is set to `OK` is the command was succesful
-- Redis.REPLY_ERROR: Indicates that there has been an error executing the command  
+- RedisCluster.REPLY_STRING: String reply. In this case the reply object has a `string` property that carries the returned string value
+- RedisCluster.REPLY_ARRAY: Array reply. In this case the reply object has a `elements` property that carries the returned array. Each item in the `elements` array is an object that has the same structure as the parent reply object (e.g. if an array of strings is returned then each item in the array is an object with two properties: `type` set to RedisCluster.REPLY_STRING and `string` set to the value of the element) 
+- RedisCluster.REPLY_INTEGER: Integer reply. In this case the reply object has a `integer` property that carries the returned integer value
+- RedisCluster.REPLY_NIL: Null reply. This is the reply type when the requested item has not been found
+- RedisCluster.REPLY_STATUS: Commands like `set` that do not return a value return a reply of this type. In this case the reply objact contains a `string` attribute that is set to `OK` is the command was succesful
+- RedisCluster.REPLY_ERROR: Indicates that there has been an error executing the command  
 
 &nbsp;  
-**Redis.commandArgv**(_array command_)\
+**RedisCluster.commandArgv**(_array command_)\
 Similar to `Redis.command` but in this case the command specified as an array of strings.  
 This function takes care of encoding every string in the given command in the proper way according to the Redis protocol so that if the string contains spaces then the spaces are not treated as separators of Redis command attributes.  
 This allows setting keys whose value contains one or more spaces without risking that part of the value are interpreted as command attributes.  
@@ -42,8 +42,8 @@ If `storeObjectWithTTL`  was based on `Redis.command` rather than `Redis.command
 ```sh
 
 function storeObjectWithTTL(obj, key, ttl) {
-    var res = Redis.commandArgv(['set', key, JSON.stringify(obj), 'EX', ''+ttl]);
-    return (res.type == redis.REPLY_STATUS && res.string == 'OK');
+    var res = RedisCluster.commandArgv(['set', key, JSON.stringify(obj), 'EX', ''+ttl]);
+    return (res.type == RedisCluster.REPLY_STATUS && res.string == 'OK');
 }
 
 var myFriend = {
