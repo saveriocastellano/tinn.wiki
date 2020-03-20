@@ -7,7 +7,7 @@ Every LevelDB database can only be opened by one single process at a time.
 LevelDB library is thread-safe. Therefore you may generally want to open the database(s) in the main thread and then share the database handle(s) across every thread.  
 Optionally it is possible to specify LevelDB options by passing `options` as a second argument. Its value must be a javascript object that can contain the following properties:  
 
-- create_if_missing: boolean, creates DB if missing 
+- create_if_missing: boolean
 - error_if_exists: boolean
 - paranoid_checks: boolean
 - write_buffer_size: integer
@@ -19,8 +19,9 @@ Optionally it is possible to specify LevelDB options by passing `options` as a s
 - compression: boolean
 - cache_size: integer
 
-For the meaning of each property refer to this page:  
-https://rdrr.io/github/richfitz/rleveldb/man/leveldb_open.html
+For the meaning of each property and to know the default values refer to this page:  
+https://rdrr.io/github/richfitz/rleveldb/man/leveldb_open.html  
+The default value of `create_if_missing` is set to `true`.
 ```sh
 var options = {
   compression: true,
