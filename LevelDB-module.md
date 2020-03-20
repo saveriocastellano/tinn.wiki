@@ -21,15 +21,21 @@ Optionally it is possible to specify LevelDB options by passing `options` as a s
 
 For the meaning of each property and to know the default values refer to this page:  
 https://rdrr.io/github/richfitz/rleveldb/man/leveldb_open.html  
-The default value of `create_if_missing` is set to `true`.
+The default value of `create_if_missing` is set to `true`.  
+The following examples shows how to open/create a LevelDB database with snappy compression
+set to `true` and block size set to 512MB:  
+
 ```sh
 var options = {
   compression: true,
   block_cache_size: (512*1024*1024)
 }
+
 var db = LevelDB.open("./mydb", options);
+
 LevelDB.put(db, "mykey", "myval");
-print("The value of 'mykey' is: ' + LevelDB.put(db, "mykey");
+
+print("The value of 'mykey' is: ' + LevelDB.put(db, "mykey"));
 ```
 
 &nbsp;  
