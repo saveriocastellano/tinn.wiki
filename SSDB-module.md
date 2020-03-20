@@ -26,4 +26,21 @@ var commands = [
 SSDB.pipelinedCommands(commands);
 ```
 
+**SSDB.request**(_array command_)\
+&nbsp;  
+&nbsp;  
+**SSDB.nodeRequest**(_array command_)\
+&nbsp;  
+&nbsp;  
+**SSDB.nodeId**(_string key_)\
+Returns the ID (index) of the node in charge for `key`.
+&nbsp;  
+&nbsp;  
+**SSDB.nodeForId**(_integer id_)\
+Returns the node (object with host and port) of the requested node.
+&nbsp;  
+&nbsp;  
+
+
+
 
