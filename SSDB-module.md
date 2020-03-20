@@ -16,8 +16,9 @@ If one starts with 10 shards whose SSDB instances are all deployed ona single ma
 
 
 **SSDB.connect**(_array servers_)\
-&nbsp;
-&nbsp;
+Connects to the SSDB cluster. The `servers` parameter is an array where each element represents a shard, and it is itself an array that contains the SSDB servers (primary master, secondary master, etc.) for each shard. Each individual server is also an array of two elements: the host (string) and the port (integer).  
+The following example shows how to connect to a SSDB cluster made of 3 shards, with each shard having a primary 
+master and a secondary master. Initially when all SSDB instances are available, the module will connect only two the primary masters (represented by the IPs on the left ending with .101, .103, .105 and .107): 
 ```sh
 SSDB.connect([
       [["192.168.0.101", 8888], ["192.168.0.102", 8888]]
@@ -26,6 +27,7 @@ SSDB.connect([
       [["192.168.0.107", 8888], ["192.168.0.108", 8888]]
 ]);
 ```
+&nbsp;
 
 **SSDB.pipelinedCommands**(_array commands_)\
 x
