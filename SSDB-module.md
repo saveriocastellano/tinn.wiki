@@ -1,4 +1,5 @@
 This module allows connecting to a [SSDB](http://ssdb.io) server, or a SSDB cluster.  
+This module is by design NOT thread safe, therefore each worker must establish its own connection to the SSDB server or cluster by calling the `connect` function.  
 
 **SSDB.connect**(_array servers_)\
 &nbsp;
