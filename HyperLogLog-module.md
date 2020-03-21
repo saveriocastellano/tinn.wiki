@@ -16,8 +16,6 @@ Creates a new HyperLogLog structure by merging the passed states and returns its
 &nbsp;  
 **HyperLogLog.getCardinality**(_array state_)\
 Restores the HyperLogLog structure and returns the current estimated cardinality value.  
-&nbsp;  
-&nbsp;  
 The following examples shows how to use HyperLogLog to count occurrences of different strings:  
 ```sh
 var hll = HyperLogLog.addToNew(10, "string #1");
