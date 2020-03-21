@@ -47,7 +47,6 @@ SSDB.request(["zset", "mysortedset", "myvalue", "1000"]);
 
 ```
 &nbsp;  
-&nbsp;  
 **SSDB.nodeId**(_string key_)\
 Returns the ID (index) of the shard that contains `key`.  
 Sometimes it might be useful to know what is the shard index for a specific `key`, this function can be used for this purpose.
