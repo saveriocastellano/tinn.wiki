@@ -56,7 +56,7 @@ Sometimes it might be useful to know what is the shard index for a specific `key
 This is like `SSDB.request` but it allows to specify the shard index that corresponds to the SSDB instance that must execute the command.  
 Normally this function isn't needed, because the SSDB module takes care of automatically determining the correct SSDB instance for every command executed through `SSDB.request` by hashing the underlying key. Sometimes however it is needed to execute commands that do not have an underlying key (for instance scan commands that are used to iterate over all keys in the database). In this cases `SSDB.nodeRequest` must be used.
 &nbsp;  
-&nbsp; 
+&nbsp;  
 **SSDB.nodeForId**(_integer index_)\
 Returns the active SSDB master instance for the request shard index.  
 The return value is an object that contains two properties: the `host` (string) and `port` of the SSDB instance.
