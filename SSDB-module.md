@@ -34,14 +34,33 @@ SSDB.connect([
       [["192.168.0.101", 8888]]
 ]);
 ```
-&nbsp;
+&nbsp;  
 **SSDB.request**(_array command_)\
 Executes `command` and returns the result. All elements in `command` must be strings, the first element is the name of the command, the second name is the key and all other elements are the command arguments.  
+Here below are some examples:
 ```sh
+//sets k-v
 SSDB.request(["set", "mykey", "myvalue"]);
+
+//adds an element/score to a sorted set
 SSDB.request(["zset", "mysortedset", "myvalue", "1000"]);
 
 ```
+&nbsp;  
+&nbsp;  
+**SSDB.nodeId**(_string key_)\
+Returns the ID (index) of the shard that contains `key`.  
+Sometimes it might be useful to know what is the shard index for a specific `key`, this function can be used for this purpose.
+&nbsp;  
+&nbsp;  
+**SSDB.nodeRequest**(_integer index, array command_)\
+This is like `SSDB.request` but it allows to specify the shard index that corresponds to the SSDB instance that must execute the command.  
+Normally this function isn't needed, because the SSDB module takes care of automatically determining the correct SSDB instance for every command executed through `SSDB.request` by hashing the underlying key. Sometimes however it is needed to execute commands that do not have an underlying key (for instance scan commands that are used to iterate over all keys in the database). In this cases `SSDB.nodeRequest` must be used.
+&nbsp;  
+&nbsp; 
+**SSDB.nodeForId**(_integer index_)\
+Returns the active SSDB master instance for the request shard index.  
+The return value is an object that contains two properties: the `host` (string) and `port` of the SSDB instance.
 &nbsp;  
 &nbsp;  
 
@@ -59,18 +78,8 @@ var commands = [
 SSDB.pipelinedCommands(commands);
 ```
 
-**SSDB.nodeRequest**(_integer id, array command_)\
-&nbsp;  
-&nbsp; 
  
-**SSDB.nodeId**(_string key_)\
-Returns the ID (index) of the node in charge for `key`.
-&nbsp;  
-&nbsp;  
-**SSDB.nodeForId**(_integer id_)\
-Returns the node (object with host and port) of the requested node.
-&nbsp;  
-&nbsp;  
+
 
 
 
