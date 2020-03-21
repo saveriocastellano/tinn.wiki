@@ -69,9 +69,16 @@ way to execute several commands at once.
 In a sharded k-v store, it only makes sense to use pipelines for commands that either share the same
 underlying key, or involve keys that belong to the same shard. This function instead can also be used to
 with commands whose keys belong to different shards because the implementation takes care of grouping commands
-that are bond to the same shard and automatically executes individual pipelines, one for every shard involved. 
-
+that are bond to the same shard and automatically executes individual pipelines, one for every shard involved.  
+The code in the following example connects to SSDB cluster made of two shards and executes six commands using
+`SSDB.pipelinedCommands` which will split the commands will be split in two pipeline of three commands each, one
+will be executed by the `192.168.1.100:8888` and one by `192.168.1.101:8888`:
 ```sh
+ SSDB.connect([
+    [["192.168.1.100", 8888]],  
+    [["192.168.1.101", 8888]]  
+]);
+
 var commands = [
       ["set", "key1", "value1"],
       ["set", "key2", "value2"],
