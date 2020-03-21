@@ -64,7 +64,13 @@ The return value is an object that contains two properties: the `host` (string) 
 &nbsp;  
 
 **SSDB.pipelinedCommands**(_array commands_)\
-x
+This function allows sending multiple write commands with a single request and therefore it is an efficient
+way to execute several commands at once.  
+In a sharded k-v store, it only makes sense to use pipelines for commands that either share the same
+underlying key, or involve keys that belong to the same shard. This function instead can also be used to
+with commands whose keys belong to different shards because the implementation takes care of grouping commands
+that are bond to the same shard and automatically executes individual pipelines, one for every shard involved. 
+
 ```sh
 var commands = [
       ["set", "key1", "value1"],
