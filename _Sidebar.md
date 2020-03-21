@@ -7,4 +7,4 @@
     * [Redis module](https://github.com/saveriocastellano/tinn/wiki/Redis-module)
     * [RedisCluster module](https://github.com/saveriocastellano/tinn/wiki/RedisCluster-module)
     * [SSDB  module](https://github.com/saveriocastellano/tinn/wiki/SSDB-module)
-    * [HyperLogLog module](https://github.com/saveriocastellano/tinn/wiki/HyperLogLog -module)
+    * [HyperLogLog module](https://github.com/saveriocastellano/tinn/wiki/HyperLogLog-module)
