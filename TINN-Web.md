@@ -15,3 +15,10 @@ Or as a local package by adding the `-g` flag:
 ```sh
 tinn install tinn_web -g
 ```
+
+# Pages and requests
+x
+
+
+
+
