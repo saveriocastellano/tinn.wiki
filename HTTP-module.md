@@ -5,7 +5,7 @@ This module is based on CURL and FCGI++ libraries and provides the following fun
 * sending external HTTP request (via CURL)   
 
 To interact with the Http layer provided by this module it is advised to use the [Web Controller](https://github.com/saveriocastellano/tinn/wiki/TINN_Web) package called TINN WEB.  
-TINN WEB wraps and simplfies the APIs of the Http module and provides a simple web controller to handle HTTP request/response with ease.  
+TINN WEB wraps and simplfies the APIs of the Http module and provides a simple web controller to process HTTP request/response with ease.  
 
 **Http.openSocket**(_string addr_)\
 Creates the listening socket for FCGI connections. Call this function only once in the main thread.
