@@ -85,6 +85,11 @@ var ip = Http.getParam('REMOTE_ADDR');
 
 &nbsp;  
 &nbsp;  
+**Http.getParams**()\
+Returns an array with all parameters that are passed through the FCGI socket for the current request.  
+These parameters include the request headers (prefixed with 'HTTP_') and all the parameters defined by NGINX (or whatever other web server is used) for FCGI .  
+&nbsp;  
+&nbsp;  
 
 **Http.getRequestBody**()\
 This function returns the request body (as a string) for POST requests.
