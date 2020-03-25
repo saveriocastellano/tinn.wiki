@@ -19,7 +19,6 @@ By default NGINX is configured to run on port 80, but this can be changed by spe
 ```sh
 Http.openSocket(':8200', 8080);
 ```
-&nbsp;  
 
 
 **Http.init**()\
