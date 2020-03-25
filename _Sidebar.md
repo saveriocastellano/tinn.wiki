@@ -8,5 +8,5 @@
     * [RedisCluster module](https://github.com/saveriocastellano/tinn/wiki/RedisCluster-module)
     * [SSDB  module](https://github.com/saveriocastellano/tinn/wiki/SSDB-module)
     * [HyperLogLog module](https://github.com/saveriocastellano/tinn/wiki/HyperLogLog-module)
-* [TINN_Web Web controller](https://github.com/saveriocastellano/tinn/wiki/TINN_Web)
+* [Web controller](https://github.com/saveriocastellano/tinn/wiki/TINN_Web)
 * [Package manager](https://github.com/saveriocastellano/tinn/wiki/Package-manager)
