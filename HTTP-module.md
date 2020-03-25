@@ -96,7 +96,6 @@ This function returns the request body (as a string) for POST requests.
 Closes the FCGI socket.
 &nbsp;  
 &nbsp;  
-
 **Http.request**(_string url, string method, array headers, string body, [int timeout]_)\
 Sends a HTTP request.  
 
