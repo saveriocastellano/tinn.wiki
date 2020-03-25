@@ -7,11 +7,11 @@ TINN Web is a super simple web framework for TINN which provides the following f
 * web controller to map URLs to pages or request handlers
 
 # Install
-Install through the `tinn` `install` command as a local package:
+Install using the `tinn install` command as a local package:
 ```sh
 tinn install tinn_web 
 ```
-Or as a local package by adding the `-g` flag:
+Or as a global package by adding the `-g` flag:
 ```sh
 tinn install tinn_web -g
 ```
