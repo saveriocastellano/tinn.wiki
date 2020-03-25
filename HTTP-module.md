@@ -82,8 +82,6 @@ You get the full requested URL by doing:
 ```sh
 var ip = Http.getParam('REMOTE_ADDR');
 ```
-
-&nbsp;  
 &nbsp;  
 **Http.getParams**()\
 Returns an array with all parameters that are passed through the FCGI socket for the current request.  
