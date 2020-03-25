@@ -1,7 +1,7 @@
 This module is based on CURL and FCGI++ libraries and provides the following functionalities:
 * web server (based on FCGI)
-** receiving (`Http.accept`) and processing of HTTP requests (`Http.getParam`, `Http.getParams`, `Http.getRequestBody`)
-** writing HTTP response (`Http.print`).  
+    * receiving (`Http.accept`) and processing of HTTP requests (`Http.getParam`, `Http.getParams`, `Http.getRequestBody`)
+    * writing HTTP response (`Http.print`).  
 * sending external HTTP request (via CURL)   
 
 The HTTP module provides support for receiving (`Http.accept`) and handling HTTP requests (`Http.getParam`, `Http.getParams`, `Http.getRequestBody`) and writing HTTP response (`Http.print`).  
