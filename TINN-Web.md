@@ -16,9 +16,5 @@ Or as a local package by adding the `-g` flag:
 tinn install tinn_web -g
 ```
 
-# Pages and requests
-x
-
-
-
-
+# Pages and request handlers
+Requests are processed by `pages` and `request handlers`. When a request comes, the controller first checks whether one of the register request handlers can handle that request, if not then it checks whether the request maps to one of the existing `pages`. Pages are dynamic html files that can embed javascript code by using the `<?js ?>` tag. 
