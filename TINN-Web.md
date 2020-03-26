@@ -90,6 +90,17 @@ This is like `include` but forces the page to be included only once in the respo
 &nbsp;  
 &nbsp;  
 
+**getParam**(_string name_)\
+Gets the value of the requested querystring parameter.
+&nbsp;  
+&nbsp;  
+
+**getParams**()\
+Returns all querystring parameters in the HTTP request as an object with key/value for each parameter.
+&nbsp;  
+&nbsp;  
+
+
 **setHeader**(_string name, string value_)\
 Sets the header in the response.
 &nbsp;  
@@ -101,7 +112,7 @@ Gets the value of the requested header.
 &nbsp;  
 
 **getHeaders**()\
-Returns all headers in the HTTP request as an object with key/value of each header.
+Returns all headers in the HTTP request as an object with key/value for each header.
 &nbsp;  
 &nbsp;  
 
