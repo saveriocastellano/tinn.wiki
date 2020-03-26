@@ -79,6 +79,10 @@ web.getRequestControllers().splice(0, 1, regExpRequestController);
 ## Pages ##
 Pages are dynamic web pages located in a directory structure that is directly mapped to the requested URLs. By default pages must reside in a directory called `pages` that is located in the `server root` (see `getServerRoot`).  
 When a URL with path `/content/1/index.html` is requested then the file under `/pages/content/1/index.html` is used to process the request.  
+For the processing of pages, the following defaults are applied:
+* if the request URL path maps to an existing directory in the page structure rather than a file, then the page controller looks for a file called `index.html` (default page) in that directory and if found it processes it as a page. The name of the default page can be changed by setting the `DEFAULT_PAGE` constant
+* the `Content-Length` header in the response is automatically set to `text/html` (this can be changed by using `setHeader`)
+ 
 Pages are dynamic through the ```<?js ?>``` tag that allows embedding javascript code that is processed server side before serving the resulting page. The following example shows how to create a table dynamically from an array, with one row per element:
 ```sh
 <table>
@@ -90,6 +94,7 @@ Pages are dynamic through the ```<?js ?>``` tag that allows embedding javascript
 </table>
 ```
 In the above example note the short tag `<?=...?>` used to quickly output values into the page. The short tag converts the value returned by the expression into a string and outputs it in the page.  
+
 In the scope of a page a number of additional javascript functions are available which are directly accessible by code running in the page:  
 
 **echo**(_string text_)\
