@@ -50,7 +50,9 @@ web.addRequestHandler('ApiAdmin', function() {
 ```
 The above code registers two request handlers that will be called in sequence when the URL `/api/admin`
 is requested. The first request handler acts as a filter and it can be used to check for authentication (this handler will be invoked for every request sent to `/api/`), the second request handler is in charge of writing the response.  
-Request controllers can be manipulated and extended by using the `getRequestControllers` function. This function allows adding custom request controllers or replacing the default one.
+Request controllers can be manipulated and extended by using the `getRequestControllers` function. This function allows adding custom request controllers or replacing the default one.  
+To implement a custom `request controller` the following:
+* a `request controller` is a function that runs in the scope of the main controller of TINN Web. This means that in the body of the `request controller` the `this` object allows accessing properties and calling functions of `RequestController`, which is the main controller class. 
 
  
 
