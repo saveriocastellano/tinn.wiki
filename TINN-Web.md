@@ -21,7 +21,9 @@ tinn install tinn_web -g
 ```sh
 var web = require('tinn_web');
 
-Http.openSocket(':8210');
+var sockAddr = ':8210';
+
+Http.openSocket(sockAddr);
 
 print("Server listening on: " + sockAddr);
 
