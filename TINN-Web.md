@@ -57,14 +57,14 @@ Request controllers can be manipulated and extended by using the `getRequestCont
 ## Pages ##
 Pages are dynamic web pages located in a directory structure that is directly mapped to the requested URLs. By default pages must reside in a directory called `pages` that is located in the `server root` (see `getServerRoot`).  
 When a URL with path `/content/1/index.html` is requested then the file under `/pages/content/1/index.html` is used to process the request.  
-Pages are dynamic through the ```<?js ?>``` tag that allows embedding javascript code that is processed server side before serving the resulting page. The following example shows a for loop
+Pages are dynamic through the ```<?js ?>``` tag that allows embedding javascript code that is processed server side before serving the resulting page. The following example shows how to create a table dynamically from an array, with one row per element:
 ```sh
 <table>
 <?js items.each(function(item)) { ?>
 <tr>
 <td><?=item.id?></td><td><?=item.name?></td>
-</tr>
 <?js } ?>
+</tr>
 </table>
 ```
   
