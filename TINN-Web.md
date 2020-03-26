@@ -58,11 +58,11 @@ To implement a custom `request controller` the following:
 The following example shows how to implement a request controller that calls every request handler whose key matches the path in the request URL as a regular expression:
 
 ```sh
-var web = require('web');
+var web = require('tinn_web');
 
 var regExpRequestController = function() {
     for (var key in this._requests) {
-        if (!this._requests[key]) this._requests[key].regExp = new RegExp(key);
+        if (!this._requests[key].regExp) this._requests[key].regExp = new RegExp(key);
         if (this._requestPath.match(this._requests[key].regExp) && !this._processRequest(key)) {
             break;
         }
