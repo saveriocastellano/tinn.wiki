@@ -150,7 +150,7 @@ web.include('page_to_include.inc');
 ```
 One can simply do:
 ```sh
-<?js web.include('page_to_include.inc') ?>
+<?js include('page_to_include.inc') ?>
 ```
 
 ## Error handlers ## 
