@@ -159,8 +159,6 @@ Gets the value of the requested querystring parameter.
 **getParams**()\
 Returns all querystring parameters in the HTTP request as an object with key/value for each parameter.
 &nbsp;  
-&nbsp;  
-
 
 **setHeader**(_string name, string value_)\
 Sets the header in the response.
