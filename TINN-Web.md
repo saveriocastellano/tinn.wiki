@@ -41,28 +41,13 @@ Now let's create a default page. Create a directory called `pages\` in the same 
 script, and then create a file called `index.html` inside it and write some content in it.  
 Hitting again `http://127.0.0.1` in the browser should return the content of the page (read more about
 dynamic pages below).  
-Let's now try adding a request handler, modify the script to add a call to `addRequestHandler`, as shown here below:
+Let's now try adding a request handler. Add the following lines to the script right after the first line where `tinn_web` is imported and run it again:
 
 ```sh
-var web = require('tinn_web');
-
-var sockAddr = ':8200';
-
-Http.openSocket(sockAddr);
-
-print("Server listening on: " + sockAddr);
-
 web.addRequestHandler('Test', function() {
     this.response('this is a test');
 });
-
-while(true) {
-	Http.accept();
-        web.handleRequest();
-	Http.finish();	
-}
 ```
-
 Hitting the URL `http://127.0.0.1/test` in the browser should give you the text returned by the request handler.
 
 # Pages and request handlers
