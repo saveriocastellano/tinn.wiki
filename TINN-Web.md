@@ -193,12 +193,12 @@ web.addRequestHandler('Test', function() {
 });
 
 web.setErrorHandler(function(e) {
-	this.response('Error: ' +e.message);
+	this.response('<b>Error: ' +e.message + '</b>');
 });
 
 while(true) {
 	Http.accept();
-    web.handleRequest();
+	web.handleRequest();
 	Http.finish();	
 }
 ```
