@@ -178,6 +178,9 @@ Returns all headers in the HTTP request as an object with key/value for each hea
 ## Error handlers ## 
 When an error occurs during the processing of a request (either in a request handler or in a page) the default behaviour is to output the error message and stack trace in the response.  
 It is possible to handle errors in different ways by using `setErrorHandler`. When a custom error handler is set, it will be called every time there is an error, and the error will be passed to it.  
+Consider the following script which sets a custom error handler to display the error message in bold in the page.  
+Try running the script and hit the URL `http://127.0.0.1/test` in the browser.  The request handler will be called and will throw an error. The error is passed to the custom error handler that in turn outputs its message in the page in bold.  
+If you remove the call to `addRequestHandler` and run the script again when hitting the same URL you will get the full error, including the stack trace, output in the page.
 
 ```sh
 var web = require('tinn_web');
