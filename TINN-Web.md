@@ -63,8 +63,8 @@ Pages are dynamic through the ```<?js ?>``` tag that allows embedding javascript
 <?js items.each(function(item)) { ?>
 <tr>
 <td><?=item.id?></td><td><?=item.name?></td>
-<?js } ?>
 </tr>
+<?js } ?>
 </table>
 ```
   
