@@ -153,7 +153,7 @@ One can simply do:
 <?js include('page_to_include.inc') ?>
 ```
 
-## Error handlers ## 
+# Error handlers #
 When an error occurs during the processing of a request (either in a request handler or in a page) the default behaviour is to output the error message and stack trace in the response.  
 It is possible to handle errors in different ways by using `setErrorHandler`. When a custom error handler is set, it will be called every time there is an error, and the error will be passed to it.  
 Consider the following script which sets a custom error handler to display the error message in bold in the page.  
@@ -184,7 +184,7 @@ while(true) {
 }
 ```
 
-## Web Controller API ##
+# Web Controller API #
 
 Web controller is the main class in TINN Web that takes care of processing HTTP requests.  
 This section describes the functions that are exported by the web controller.
