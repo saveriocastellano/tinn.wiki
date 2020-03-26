@@ -55,3 +55,10 @@ Request controllers can be manipulated and extended by using the `getRequestCont
  
 
 ## Pages ##
+Pages are dynamic web pages located in a directory structure that is directly mapped to the requested URLs.  
+By default pages must reside in a directory called `pages` that is located in the `server root` (see `getServerRoot`).  
+When a URL with path `/content/1/index.html` is requested then the page under `/pages/content/1/index.html` is used to process the request.  
+  
+
+
+
