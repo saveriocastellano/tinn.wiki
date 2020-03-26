@@ -16,6 +16,22 @@ Or as a global package by adding the `-g` flag:
 tinn install tinn_web -g
 ```
 
+# Quick usage #
+
+```sh
+var web = require('tinn_web');
+
+Http.openSocket(':8210');
+
+print("Server listening on: " + sockAddr);
+
+while(true) {
+	Http.accept();
+        web.handleRequest();
+	Http.finish();	
+}
+```
+
 # Pages and request handlers
 Requests are processed by `pages` and `request handlers`. When a request comes, the controller first checks whether one of the register request handlers can handle that request, if not then it checks whether the request maps to one of the existing `pages`. Pages are dynamic html files that can embed javascript code by using the `<?js ?>` tag. 
 
