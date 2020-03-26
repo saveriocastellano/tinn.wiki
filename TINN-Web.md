@@ -117,7 +117,10 @@ For the processing of pages, the following defaults are applied:
 * if the request URL path maps to an existing directory in the page structure rather than a file, then the page controller looks for a file called `index.html` (default page) in that directory and if found it processes it as a page. The name of the default page can be changed by setting the `DEFAULT_PAGE` constant
 * the `Content-Length` header in the response is automatically set to `text/html` (this can be changed by using `setHeader`)
  
-Pages are dynamic through the ```<?js ?>``` tag that allows embedding javascript code that is processed server side before serving the resulting page. The following example shows how to create a table dynamically from an array, with one row per element:
+Pages are dynamic through the `<?js ?>` tag that allows embedding javascript code that is processed server side before serving the resulting page.  
+When a page is processed for the first time, the `<js ?>` tags are resolved and the resulting page is cached. By default the page cache is in a directory called `cache` inside the `server root` but a different directory can be used by setting the `CACHE_DIR` constant.  
+
+The following example shows how to create a table dynamically from an array, with one row per element:
 ```sh
 <table>
 <?js items.each(function(item)) { ?>
@@ -127,14 +130,29 @@ Pages are dynamic through the ```<?js ?>``` tag that allows embedding javascript
 <?js } ?>
 </table>
 ```
-In the above example note the short tag `<?=...?>` used to quickly output values into the page. The short tag converts the value returned by the expression into a string and outputs it in the page.  
+In the above example note the short tag `<?=...?>` used to quickly output values into the page. The short tag converts the value returned by the expression into a string and outputs it in the page. Thus doing:
+```sh
+<?='Hello World'?>
+```
+Is the same as doing:
+```sh
+<?js echo('Hello World') ?>
+```
 
-In the scope of a page a number of additional javascript functions are available which are directly accessible by code running in the page:  
+
+
+A number of additional javascript functions are available in the scope of a page. These functions are directly accessible by the code running in the page and can be called with the bare function name without having to require `tinn_web`:  
 
 **echo**(_string text_)\
 Echoes `text` inside the page.
 &nbsp;  
 &nbsp;  
+
+**url**(_string path_)\
+Returns the URL for the requested path relative to the URL of the current page.
+&nbsp;  
+&nbsp;  
+
 
 **exit**()\
 Interrupts the executing of the page. This results in a HTTP response whose content corresponds to page generated up to that moment.
@@ -205,3 +223,71 @@ while(true) {
 	Http.finish();	
 }
 ```
+
+## Web Coontroller API ##
+
+Web controller is the main class in TINN Web that takes care of processing HTTP requests.
+This section will describe the list of functions that are exported by the web controller. Some of these functions have already been described as they are also exported as bare functions to code running in `dynamic pages` so they can be called without needing to require `tinn_web`. These functions are: echo, url, exit, getParam, getParams, setHeader, getHeader, getHeaders, include, includeOnce.  
+This means that in a page instead of doing:  
+```sh
+var web = require('tinn_web');
+web.includeOnce('pagetoinclude.inc');
+```
+One can simply do:
+```sh
+includeOnce('pagetoinclude.inc');
+```
+
+Here is the list of other functions that can be called on the web controller. For instance, this is how to call `getServerRoot`:
+```sh
+var web = require('tinn_web');
+var root = web.getServerRoot();
+
+```
+
+**getServerRoot**()\
+Returns the root directory. By default this is the directory that contains `cache/` and `pages/` directories.  
+The default location of `server root` is set to the directory containing the current running script (`process.mainModule.filename`).  
+To use a different location for `server root` set the `SERVER_ROOT` constant as shown below:
+```sh
+var web = require('tinn_web');
+web.SERVER_ROOT = '/var/www/';
+```
+&nbsp;  
+
+**setErrorHandler**(_function func_)\
+Sets `func` as the current error handler. This function will be called when the processing of a request produces an error and the error will be passed to it. 
+&nbsp;  
+&nbsp;  
+**response**(_string text_)\
+Writes `text` to the response buffer. 
+&nbsp;  
+&nbsp;  
+**addRequestHandler**(_string key, function func_)\
+Register the request handler given by `func` to handle requests that are mapped to `key`. 
+&nbsp;  
+&nbsp;  
+**getRequestHandlers**()\
+Returns all registered request handlers as an object whose keys are the keys used to register the handlers and values are the actual functions.
+&nbsp;  
+&nbsp;  
+**getRequestControllers**()\
+Returns an array containing the current request controllers. If no other request controller was added, the returned array only contains the default request controller. 
+&nbsp;  
+&nbsp;  
+
+**getPagePath**()\
+Returns the path of the current page
+&nbsp;  
+&nbsp;  
+
+**getPageStack**()
+Returns an array representing the stack of pages that have been included
+
+**responseStatus**(_integer code, string text_)
+Sets the status code and text of the HTTP response. By default the status code is set to `200` and the text is set to `OK`.
+
+
+
+
+
