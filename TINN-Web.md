@@ -139,9 +139,55 @@ Is the same as doing:
 <?js echo('Hello World') ?>
 ```
 
+When processing a page the Web controller exports to the scope of the page all its API functions so that they are directly accessible by the code of the page without having to require `tinn_web`.  
+For instance, to call `include` in a page, instead of doing:  
+```sh
+<?js
+var web = require('tinn_web');
+web.include('page_to_include.inc');
 
+?>
+```
+One can simply do:
+```sh
+<?js web.include('page_to_include.inc') ?>
+```
 
-A number of additional javascript functions are available in the scope of a page. These functions are directly accessible by the code running in the page and can be called with the bare function name without having to require `tinn_web`:  
+## Error handlers ## 
+When an error occurs during the processing of a request (either in a request handler or in a page) the default behaviour is to output the error message and stack trace in the response.  
+It is possible to handle errors in different ways by using `setErrorHandler`. When a custom error handler is set, it will be called every time there is an error, and the error will be passed to it.  
+Consider the following script which sets a custom error handler to display the error message in bold in the page.  
+Try running the script and hit the URL `http://127.0.0.1/test` in the browser.  The request handler will be called and will throw an error. The error is passed to the custom error handler that in turn outputs its message in the page in bold.  
+If you remove the call to `addRequestHandler` and run the script again when hitting the same URL you will get the full error, including the stack trace, output in the page.
+
+```sh
+var web = require('tinn_web');
+
+var sockAddr = ':8200';
+
+Http.openSocket(sockAddr);
+
+print("Server listening on: " + sockAddr);
+
+web.addRequestHandler('Test', function() {
+    throw new Error('something went wrong');
+});
+
+web.setErrorHandler(function(e) {
+	this.response('<b>Error: ' +e.message + '</b>');
+});
+
+while(true) {
+	Http.accept();
+	web.handleRequest();
+	Http.finish();	
+}
+```
+
+## Web Controller API ##
+
+Web controller is the main class in TINN Web that takes care of processing HTTP requests.  
+This section describes the functions that are exported by the web controller.
 
 **echo**(_string text_)\
 Echoes `text` inside the page.
@@ -152,7 +198,6 @@ Echoes `text` inside the page.
 Returns the URL for the requested path relative to the URL of the current page.
 &nbsp;  
 &nbsp;  
-
 
 **exit**()\
 Interrupts the executing of the page. This results in a HTTP response whose content corresponds to page generated up to that moment.
@@ -192,58 +237,6 @@ Gets the value of the requested header.
 Returns all headers in the HTTP request as an object with key/value for each header.
 &nbsp;  
 &nbsp;  
-
-## Error handlers ## 
-When an error occurs during the processing of a request (either in a request handler or in a page) the default behaviour is to output the error message and stack trace in the response.  
-It is possible to handle errors in different ways by using `setErrorHandler`. When a custom error handler is set, it will be called every time there is an error, and the error will be passed to it.  
-Consider the following script which sets a custom error handler to display the error message in bold in the page.  
-Try running the script and hit the URL `http://127.0.0.1/test` in the browser.  The request handler will be called and will throw an error. The error is passed to the custom error handler that in turn outputs its message in the page in bold.  
-If you remove the call to `addRequestHandler` and run the script again when hitting the same URL you will get the full error, including the stack trace, output in the page.
-
-```sh
-var web = require('tinn_web');
-
-var sockAddr = ':8200';
-
-Http.openSocket(sockAddr);
-
-print("Server listening on: " + sockAddr);
-
-web.addRequestHandler('Test', function() {
-    throw new Error('something went wrong');
-});
-
-web.setErrorHandler(function(e) {
-	this.response('<b>Error: ' +e.message + '</b>');
-});
-
-while(true) {
-	Http.accept();
-	web.handleRequest();
-	Http.finish();	
-}
-```
-
-## Web Coontroller API ##
-
-Web controller is the main class in TINN Web that takes care of processing HTTP requests.
-This section will describe the list of functions that are exported by the web controller. Some of these functions have already been described as they are also exported as bare functions to code running in `dynamic pages` so they can be called without needing to require `tinn_web`. These functions are: echo, url, exit, getParam, getParams, setHeader, getHeader, getHeaders, include, includeOnce.  
-This means that in a page instead of doing:  
-```sh
-var web = require('tinn_web');
-web.includeOnce('pagetoinclude.inc');
-```
-One can simply do:
-```sh
-includeOnce('pagetoinclude.inc');
-```
-
-Here is the list of other functions that can be called on the web controller. For instance, this is how to call `getServerRoot`:
-```sh
-var web = require('tinn_web');
-var root = web.getServerRoot();
-
-```
 
 **getServerRoot**()\
 Returns the root directory. By default this is the directory that contains `cache/` and `pages/` directories.  
