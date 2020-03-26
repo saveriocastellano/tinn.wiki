@@ -22,16 +22,15 @@ Requests are processed by `pages` and `request handlers`. When a request comes, 
 ## Request handlers ##
 Request handlers are functions that are in charge of processing requests for specific URLs.  
 Request controllers implement the logic to connect URLs to request handlers under the following schema:
-* the request controller resolves the incoming HTTP request into one or more keys
-* the request handlers that are registered under the keys that the request has been resolved into are in charge of processing the request 
- 
-This mapping is controlled by `request controllers`. A `request controller` implements the logic to resolve requested URLs into keys, keys are names used to register request handlers. 
-The default `request constroller` in TINN Web maps URLs to request handlers with a simple logic that is described in the following example. Consider the URL:
+* a request controller resolves the incoming HTTP request into one or more keys
+* the request handlers that are registered under those keys are in charge of processing the request 
+
+The default `request constroller` in TINN Web connects requested URLs to request handlers with a simple logic that is described in the following example. Consider the URL:
 ```sh
 http://127.0.0.1/api/admin 
 ```
-When the above URL is requested the controller first looks for a request handler registered under the key `Api` and then it looks for a request handler registered under the key `ApiAdmin`. If the first request handler is found then its function is invoked and if the function returns `true` then the second request handler is called.  
-When a request handler is not found the controller always looks for the next one.  
+When the above URL is requested the controller first looks for a request handler registered under the key `Api` and then it looks for a request handler registered under the key `ApiAdmin`. If the request handler for the first key is found then its function is invoked and if the function returns `true` then the request handler for the second key is called.  
+When a request handler for a key is not found then the controller always looks for the request handler for the next key.  
 To register a request handler for a specific key, use the 'addRequestHandler` function as shown below:
 
 ```sh
@@ -51,8 +50,7 @@ web.addRequestHandler('ApiAdmin', function() {
 ```
 The above code registers two request handlers that will be called in sequence when the URL `/api/admin`
 is requested. The first request handler acts as a filter and it can be used to check for authentication (this handler will be invoked for every request sent to `/api/`), the second request handler is in charge of writing the response.  
-
-Full control on what request controllers are used is possible by using the `getRequestControllers` function. This allow adding a custom request control or replacing the default one with it.
+Request controllers can be manipulated and extended by using the `getRequestControllers` function. This function allows adding custom request controllers or replacing the default one.
 
  
 
