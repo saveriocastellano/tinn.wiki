@@ -257,7 +257,7 @@ Writes `text` to the response buffer.
 &nbsp;  
 &nbsp;  
 **addRequestHandler**(_string key, function func_)\
-Register the request handler given by `func` to handle requests that are mapped to `key`. 
+Registers the request handler given by `func` to handle requests that are mapped to `key`. 
 &nbsp;  
 &nbsp;  
 **getRequestHandlers**()\
@@ -279,6 +279,17 @@ Returns an array representing the stack of pages that have been included
 
 **responseStatus**(_integer code, string text_)\
 Sets the status code and text of the HTTP response. By default the status code is set to `200` and the text is set to `OK`.
+
+List of configuration variables:
+
+* SERVER_ROOT: server root. This is the directory that is expected to contain the `pages\` and `cache` directories. 
+* CACHE_DIR: directory used for caching pages. By default this is set to `cache\` inside `SERVER_ROOT`.
+* DEFAULT_PAGE: default page that is processed when the requested URL points to an existing directory. By default this is set to `index.html`
+The following code shows how to set a different `DEFAULT_PAGE`:
+```sh
+var web = require('tinn_web');
+web.DEFAULT_PAGE = 'mypage.html';
+```
 
 
 
