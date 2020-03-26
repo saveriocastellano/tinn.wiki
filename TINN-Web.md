@@ -67,8 +67,42 @@ Pages are dynamic through the ```<?js ?>``` tag that allows embedding javascript
 <?js } ?>
 </table>
 ```
-In the above example note the short tag `<?=...?>` used to quickly output values into the page. The short tag converts the value returned by the expression into a string and outputs it in the page.
- 
+In the above example note the short tag `<?=...?>` used to quickly output values into the page. The short tag converts the value returned by the expression into a string and outputs it in the page.  
+In the scope of a page a number of additional javascript functions are available which are directly accessible by code running in the page:  
 
+**echo**(_string text_)\
+Echoes `text` inside the page.
+&nbsp;  
+&nbsp;  
+
+**exit**()\
+Interrupts the executing of the page. This results in a HTTP response whose content corresponds to page generated up to that moment.
+&nbsp;  
+&nbsp;  
+
+**include**(_string what, bool required_)\
+Includes another page. When `required` is `true` if the execution of the included page produces an exception then its content won't be included in the page. Basically this means that in order to be included the whole page needs to evaluate with no error. 
+&nbsp;  
+&nbsp;  
+
+**includeOnce**(_string what, bool required_)\
+This is like `include` but forces the page to be included only once in the response.
+&nbsp;  
+&nbsp;  
+
+**setHeader**(_string name, string value_)\
+Sets the header in the response.
+&nbsp;  
+&nbsp;  
+
+**getHeader**(_string name_)\
+Gets the value of the requested header.
+&nbsp;  
+&nbsp;  
+
+**getHeaders**()\
+Returns all headers in the HTTP request as an object with key/value of each header.
+&nbsp;  
+&nbsp;  
 
 
