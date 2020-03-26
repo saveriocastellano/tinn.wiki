@@ -53,8 +53,28 @@ is requested. The first request handler acts as a filter and it can be used to c
 Request controllers can be manipulated and extended by using the `getRequestControllers` function. This function allows adding custom request controllers or replacing the default one.  
 To implement a custom `request controller` the following:
 * a `request controller` is a function that runs in the scope of the main controller of TINN Web. This means that in the body of the `request controller` the `this` object allows accessing properties and calling functions of `RequestController`, which is the main controller class. 
-
+* after analyzing the request, the `request controller` function can invoke request handlers by calling the internal `_processRequest` function passing the request key as a parameter (the request key is the key used to register `request handlers`) 
  
+The following example shows how to implement a request controller that calls every request handler whose key matches the path in the request URL as a regular expression:
+
+```sh
+var web = require('web');
+
+var regExpRequestController = function() {
+    for (var key in this._requests) {
+        if (!this._requests[key]) this._requests[key].regExp = new RegExp(key);
+        if (this._requestPath.match(this._requests[key].regExp) && !this._processRequest(key)) {
+            break;
+        }
+    }
+}
+
+//replace the default request controller
+web.getRequestControllers().splice(0, 1, regExpRequestController);
+
+``` 
+
+
 
 ## Pages ##
 Pages are dynamic web pages located in a directory structure that is directly mapped to the requested URLs. By default pages must reside in a directory called `pages` that is located in the `server root` (see `getServerRoot`).  
