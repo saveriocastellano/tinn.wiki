@@ -20,7 +20,11 @@ tinn install tinn_web -g
 Requests are processed by `pages` and `request handlers`. When a request comes, the controller first checks whether one of the register request handlers can handle that request, if not then it checks whether the request maps to one of the existing `pages`. Pages are dynamic html files that can embed javascript code by using the `<?js ?>` tag. 
 
 ## Request handlers ##
-Request handlers are functions that are in charge of processing requests that are mapped to specific URLs.  
+Request handlers are functions that are in charge of processing requests for specific URLs.  
+Request controllers implement the logic to connect URLs to request handlers under the following schema:
+* the request controller resolves the incoming HTTP request into one or more keys
+* the request handlers that are registered under the keys that the request has been resolved into are in charge of processing the request 
+ 
 This mapping is controlled by `request controllers`. A `request controller` implements the logic to resolve requested URLs into keys, keys are names used to register request handlers. 
 The default `request constroller` in TINN Web maps URLs to request handlers with a simple logic that is described in the following example. Consider the URL:
 ```sh
