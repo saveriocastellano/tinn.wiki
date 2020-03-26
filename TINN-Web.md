@@ -21,7 +21,8 @@ Requests are processed by `pages` and `request handlers`. When a request comes, 
 
 ## Request handlers ##
 Request handlers are functions that are in charge of processing requests that are mapped to specific URLs.  
-This mapping is controlled by `request controllers`. The default `request constroller` in TINN Web maps URLs to request handlers with a simple logic that is described in the following example. Consider the URL:
+This mapping is controlled by `request controllers`. A `request controller` implements the logic to resolve requested URLs into keys, keys are names used to register request handlers. 
+The default `request constroller` in TINN Web maps URLs to request handlers with a simple logic that is described in the following example. Consider the URL:
 ```sh
 http://127.0.0.1/api/admin 
 ```
@@ -45,7 +46,9 @@ web.addRequestHandler('ApiAdmin', function() {
 
 ```
 The above code registers two request handlers that will be called in sequence when the URL `/api/admin`
-is requested. The first request handler acts as a filter and it can be used to check for authentication (this handler will be invoked for every request sent to `/api/`), the second request handler is in charge of writing the response.
+is requested. The first request handler acts as a filter and it can be used to check for authentication (this handler will be invoked for every request sent to `/api/`), the second request handler is in charge of writing the response.  
+
+Full control on what request controllers are used is possible by using the `getRequestControllers` function. This allow adding a custom request control or replacing the default one with it.
 
  
 
