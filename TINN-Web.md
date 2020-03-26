@@ -37,11 +37,33 @@ Try creating a script with the above code and run it.
 If you set up the NGINX frontend on 127.0.0.1:80 to direct requests to FCGI on port 8200 
 (if you are on windows this is automatically set up) you can hit `http://127.0.0.1` and should
 get a `PageNotFound` error.  
-Let's create a default page: create a directory called `pages\` in the same directory as the running
+Now let's create a default page. Create a directory called `pages\` in the same directory as the running
 script, and then create a file called `index.html` inside it and write some content in it.  
 Hitting again `http://127.0.0.1` in the browser should return the content of the page (read more about
-dynamic pages below).
+dynamic pages below).  
+Let's now try adding a request handler, modify the script to add a call to `addRequestHandler`, as shown here below:
 
+```sh
+var web = require('tinn_web');
+
+var sockAddr = ':8200';
+
+Http.openSocket(sockAddr);
+
+print("Server listening on: " + sockAddr);
+
+web.addRequestHandler('Test', function() {
+    this.response('this is a test');
+});
+
+while(true) {
+	Http.accept();
+        web.handleRequest();
+	Http.finish();	
+}
+```
+
+Hitting the URL `http://127.0.0.1/test` in the browser should give you the text returned by the request handler.
 
 # Pages and request handlers
 Requests are processed by `pages` and `request handlers`. When a request comes, the controller first checks whether one of the register request handlers can handle that request, if not then it checks whether the request maps to one of the existing `pages`. Pages are dynamic html files that can embed javascript code by using the `<?js ?>` tag. 
