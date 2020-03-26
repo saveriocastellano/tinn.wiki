@@ -175,4 +175,30 @@ Returns all headers in the HTTP request as an object with key/value for each hea
 &nbsp;  
 &nbsp;  
 
+## Error handlers ## 
+When an error occurs during the processing of a request (either in a request handler or in a page) the default behaviour is to output the error message and stack trace in the response.  
+It is possible to handle errors in different ways by using `setErrorHandler`. When a custom error handler is set, it will be called every time there is an error, and the error will be passed to it.  
 
+```sh
+var web = require('tinn_web');
+
+var sockAddr = ':8200';
+
+Http.openSocket(sockAddr);
+
+print("Server listening on: " + sockAddr);
+
+web.addRequestHandler('Test', function() {
+    throw new Error('something went wrong');
+});
+
+web.setErrorHandler(function(e) {
+	this.response('Error: ' +e.message);
+});
+
+while(true) {
+	Http.accept();
+    web.handleRequest();
+	Http.finish();	
+}
+```
