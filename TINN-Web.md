@@ -281,10 +281,10 @@ Returns the path of the current page
 &nbsp;  
 &nbsp;  
 
-**getPageStack**()
+**getPageStack**()\
 Returns an array representing the stack of pages that have been included
 
-**responseStatus**(_integer code, string text_)
+**responseStatus**(_integer code, string text_)\
 Sets the status code and text of the HTTP response. By default the status code is set to `200` and the text is set to `OK`.
 
 
