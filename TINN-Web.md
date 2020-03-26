@@ -67,7 +67,8 @@ Pages are dynamic through the ```<?js ?>``` tag that allows embedding javascript
 <?js } ?>
 </table>
 ```
-  
+In the above example note the short tag `<?=...?>` used to quickly output values into the page. The short tag converts the value returned by the expression into a string and outputs it in the page.
+ 
 
 
 
