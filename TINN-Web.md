@@ -18,3 +18,35 @@ tinn install tinn_web -g
 
 # Pages and request handlers
 Requests are processed by `pages` and `request handlers`. When a request comes, the controller first checks whether one of the register request handlers can handle that request, if not then it checks whether the request maps to one of the existing `pages`. Pages are dynamic html files that can embed javascript code by using the `<?js ?>` tag. 
+
+## Request handlers ##
+Request handlers are functions that are in charge of processing requests that are mapped to specific URLs.  
+This mapping is controlled by `request controllers`. The default `request constroller` in TINN Web maps URLs to request handlers with a simple logic that is described in the following example. Consider the URL:
+```sh
+http://127.0.0.1/api/admin 
+```
+When the above URL is requested the controller first looks for a request handler registered under the key `Api` and then it looks for a request handler registered under the key `ApiAdmin`. If the first request handler is found then its function is invoked and if the function returns `true` then the second request handler is called.  
+When a request handler is not found the controller always looks for the next one.  
+To register a request handler for a specific key, use the 'addRequestHandler` function as shown below:
+
+```sh
+var web = require('tinn_web');
+
+web.addRequestHandler('Api', function() {
+    //do authentication here...
+    ....
+    return true;
+});
+
+web.addRequestHandler('ApiAdmin', function() {
+    ....
+    web.response(JSON.stringify({result: 'this is a test'}));
+});
+
+```
+The above code registers two request handlers that will be called in sequence when the URL `/api/admin`
+is requested. The first request handler acts as a filter and it can be used to check for authentication (this handler will be invoked for every request sent to `/api/`), the second request handler is in charge of writing the response.
+
+ 
+
+## Pages ##
