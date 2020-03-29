@@ -5,7 +5,7 @@ The TINN shell and interpreter exports the following symbols to the javascript c
 * require: function to load javascript modules
 * process: object that provides information regarding the current running process
 
-## os object ##
+## List of functions in `os` ##
 **OS.exec**(_array command, [bool close]_)\
 Executes the command whose arguments are specified in the array and returns the resulting output and exit code.   
 The `command` array must contains the full path of the command and all arguments that must be passed to it.  
