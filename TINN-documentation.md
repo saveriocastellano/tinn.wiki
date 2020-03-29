@@ -1,7 +1,7 @@
 Welcome to the TINN documentation wiki! 
 This wiki will cover the following topics:  
-* javascript API provided by the TINN javascript interpreter/shell 
-* javascript API provided by TINN native modules
+* Javascript API provided by the TINN javascript interpreter/shell 
+* Javascript API provided by TINN native modules
 * TINN package manager
 * Native modules in TINN 
 * TINN Web: a web framework for TINN  
