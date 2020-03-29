@@ -1,5 +1,5 @@
-* [TINN shell Javascript API](https://github.com/saveriocastellano/tinn/wiki/TINN-API)
-* [Native Modules' Javascript API](https://github.com/saveriocastellano/tinn/wiki/Javascript-API)
+* [TINN JS API](https://github.com/saveriocastellano/tinn/wiki/TINN-API)
+* [Native Modules JS API](https://github.com/saveriocastellano/tinn/wiki/Javascript-API)
     * [HTTP module](https://github.com/saveriocastellano/tinn/wiki/HTTP-module)
     * [OS module](https://github.com/saveriocastellano/tinn/wiki/OS-module)
     * [Log module](https://github.com/saveriocastellano/tinn/wiki/Log-module)
