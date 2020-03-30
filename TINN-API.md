@@ -4,7 +4,7 @@ The TINN shell and interpreter exports the following symbols to the javascript c
 * [path](https://github.com/saveriocastellano/tinn/wiki/TINN-API#paths-manipulation-functions): cross platform path manipulation functions
 * [process](https://github.com/saveriocastellano/tinn/wiki/TINN-API#process-object): object that provides information regarding the current running process
 * [require](https://github.com/saveriocastellano/tinn/wiki/TINN-API#the-require-function): function to load javascript modules
-* __filename, __dirname: the filename and directory of the current script
+* [__filename, __dirname](https://github.com/saveriocastellano/tinn/wiki/TINN-API#__filename-and-__dirname-variables): the filename and directory of the current script
 * load: a function to load and run javascript files in the current scope (e.g. `load('./myscript.js')`) 
 
 ## List of functions in `os` ##
