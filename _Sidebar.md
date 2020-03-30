@@ -1,5 +1,5 @@
 * [TINN javascript API](https://github.com/saveriocastellano/tinn/wiki/TINN-API)
-* Native Modules javascript API
+* [Native Modules javascript API](https://github.com/saveriocastellano/tinn/wiki/Javascript-API)
     * [HTTP module](https://github.com/saveriocastellano/tinn/wiki/HTTP-module)
     * [Log module](https://github.com/saveriocastellano/tinn/wiki/Log-module)
     * [LevelDB module](https://github.com/saveriocastellano/tinn/wiki/LevelDB-module)
@@ -7,5 +7,4 @@
     * [RedisCluster module](https://github.com/saveriocastellano/tinn/wiki/RedisCluster-module)
     * [SSDB  module](https://github.com/saveriocastellano/tinn/wiki/SSDB-module)
     * [HyperLogLog module](https://github.com/saveriocastellano/tinn/wiki/HyperLogLog-module)
-* [Web framework](https://github.com/saveriocastellano/tinn/wiki/TINN-Web)
-* [Package manager](https://github.com/saveriocastellano/tinn/wiki/Package-manager)
+* [Package manager](https://github.com/saveriocastellano/tinn/wiki/Package-manager)* [Web framework](https://github.com/saveriocastellano/tinn/wiki/TINN-Web)
