@@ -214,6 +214,31 @@ module.exports = class Square {
 };
 ```
 
-When calling `require` the argument passed to it represents the javascript module that is to be loaded. The value of the module argument can either be a relative path of the module with respect to the location of the current script or a module name. If a module name is provided then TINN uses this logic to locate the actual file:
+When calling `require` the argument passed to it represents the javascript module that is to be loaded. The value of the module argument can either be a relative path of the module with respect to the location of the current script or a module name.  
+  
+Example of `require` for a module loaded from its relative path:
+```sh
+require('./mymodule.js');
+```
+Example of `require` for a module loaded from its name:
+```sh
+require('mymodule.js');
+```
+It is also possible to omit the `.js` extension from the name:
+```sh
+require('mymodule');
+```
+When loading a module from its name, TINN uses this logic to locate the actual file:
 * if the `TINN_PATH` environment variable is set, then TINN looks for the module in the directory specified in `TINN_PATH`
 * if `TINN_PATH` isn't set, then TINN looks for the module in a directory called `tinn_modules` inside `process.execPath`. If the module isn't found then TINN looks for it in a directory called `tinn_modules` inside the current working directory (`process.cwd()`)
+
+
+After using the above logic to determine in which directory to look for the requested module, this is what TINN does to find the actual file:
+- first TINN looks for the file called `mymodule.js` in the directory
+- if the file isn't found then TINN looks for the presence of a directory called `mymodule`. If such directory is found, then TINN looks for a failed called `mymodule.js` inside it
+- If this file isn't found then TINN looks for the project file of the module. This file is called `package.json` and it contains various metadata relevant to the module. If `package.json` is found in the directory, then TINN parses it and looks for a property called `main` whose value determines what file must be loaded by TINN for the requested module. For instance, assuming that in `project.json` the property `main` is set to `index.js` the TINN will load `index.js`.
+
+   
+
+
+ 
