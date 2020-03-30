@@ -1,7 +1,7 @@
 The TINN shell and interpreter exports the following symbols to the javascript context: 
 
 * [os](https://github.com/saveriocastellano/tinn/wiki/TINN-API#list-of-functions-in-os): object that provides functionalities to interact with the OS (writing and reading files, executing commands, etc)
-* path: cross platform path manipulation functions
+* [path](https://github.com/saveriocastellano/tinn/wiki/TINN-API#paths-manipulation-functions): cross platform path manipulation functions
 * process: object that provides information regarding the current running process
 * [require](https://github.com/saveriocastellano/tinn/wiki/TINN-API#the-require-function): function to load javascript modules
 
