@@ -1,1 +1,2 @@
-This section describes ...
+Native modules in TINN are C++ libraries that are loaded dynamically by the TINN shell.  
+Every module exports an object to javascript that contains a number of javascript functions.  Use the menu on the right to learn about what functions that are exported by each module.
