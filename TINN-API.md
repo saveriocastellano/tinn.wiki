@@ -235,8 +235,8 @@ When loading a module from its name, TINN uses this logic to locate the actual f
 
 After using the above logic to determine in which directory to look for the requested module, this is what TINN does to find the actual file:
 - first TINN looks for the file called `mymodule.js` in the directory
-- if the file isn't found then TINN looks for the presence of a directory called `mymodule`. If such directory is found, then TINN looks for a failed called `mymodule.js` inside it
-- If this file isn't found then TINN looks for the project file of the module. This file is called `package.json` and it contains various metadata relevant to the module. If `package.json` is found in the directory, then TINN parses it and looks for a property called `main` whose value determines what file must be loaded by TINN for the requested module. For instance, assuming that in `project.json` the property `main` is set to `index.js` the TINN will load `index.js`.
+- if the file isn't found then TINN looks for the presence of a directory called `mymodule`. If such directory is found, then TINN looks for a file called `mymodule.js` inside it
+- If the file isn't found then TINN looks for the project file of the module. The project file is called `package.json` and it contains various metadata relevant to the module. If `package.json` exists in the directory, then TINN parses it and looks for a property called `main` whose value determines what file must be loaded by TINN for the requested module. For instance, assuming that in `project.json` the property `main` is set to `index.js` then TINN will load `index.js`.
 
    
 
