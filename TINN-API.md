@@ -215,5 +215,5 @@ module.exports = class Square {
 ```
 
 When calling `require` the argument passed to it represents the javascript module that is to be loaded. The value of the module argument can either be a relative path of the module with respect to the location of the current script or a module name. If a module name is provided then TINN uses this logic to locate the actual file:
-* if the `TINN_PATH` environment variable is set, then TINN looks for the module in directory specified in `TINN_PATH`
-* if `TINN_PATH` isn't set, the TINN looks for the module in a directory called `tinn_modules` inside `process.execPath` and if the module isn't found here then TINN looks for it in a directory called `tinn_modules` inside the current working directory (`process.cwd()`)
+* if the `TINN_PATH` environment variable is set, then TINN looks for the module in the directory specified in `TINN_PATH`
+* if `TINN_PATH` isn't set, then TINN looks for the module in a directory called `tinn_modules` inside `process.execPath`. If the module isn't found then TINN looks for it in a directory called `tinn_modules` inside the current working directory (`process.cwd()`)
