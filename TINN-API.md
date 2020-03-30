@@ -157,9 +157,9 @@ Returns true or false depending on wehther the path is an absolute path.
 **path.normalize**(_string path_)\
 Normalizes the given path, resolving '..' and '.' segments.  
 When multiple, sequential path segment separation characters are found (e.g. / on POSIX and either \ or / on Windows), they are replaced by a single instance of the platform-specific path segment separator (/ on POSIX and \ on Windows). 
- 
 Trailing separators are preserved.
 &nbsp;  
 &nbsp;  
+In addition to the above functions `path.sep` provides the platform-specific path segment separator.  
 
 
