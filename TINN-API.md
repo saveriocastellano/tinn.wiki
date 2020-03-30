@@ -165,12 +165,12 @@ In addition to the above functions `path.sep` provides the platform-specific pat
 ## `process` object ##
 The `process` object contains the following properties:
 
-**platform**: string that represents the underlying OS. Its value is `win32` under Windows and `linux` under Linux   
-**execPath**: string that contains the execution path of the running process  
-**env**: object that contains all environment variables in a k/v form  
-**version**: string that contains the v8 version  
-**cwd**: function that returns the current working directory  
-**mainModule**: initial javascript module that was loaded (see section about `require` function)  
+* **platform**: string that represents the underlying OS. Its value is `win32` under Windows and `linux` under Linux   
+* **execPath**: string that contains the execution path of the running process  
+* **env**: object that contains all environment variables in a k/v form  
+* **version**: string that contains the v8 version  
+* **cwd**: function that returns the current working directory  
+* **mainModule**: initial javascript module that was loaded (see section about `require` function)  
  
 
 
