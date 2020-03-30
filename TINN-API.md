@@ -2,8 +2,8 @@ The TINN shell and interpreter exports the following symbols to the javascript c
 
 * os: object that provides functionalities to interact with the OS (writing and reading files, executing commands, etc)
 * path: cross platform path manipulation functions
-* require: function to load javascript modules
 * process: object that provides information regarding the current running process
+* require: function to load javascript modules
 
 ## List of functions in `os` ##
 **os.exec**(_array command, [bool close]_)\
