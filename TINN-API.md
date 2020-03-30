@@ -123,4 +123,43 @@ Sets the value of the environment variable identified by `name`.
 &nbsp;  
 &nbsp;  
 
+## Paths manipulation functions ## 
+The `path` object contains the following functions:
+
+**path.dirname**(_string file_)\
+Returns the directories of the `file` path. 
+&nbsp;  
+&nbsp;  
+**path.basename**(_string file_)\
+Returns the file name in the `file` path. 
+&nbsp;  
+&nbsp;  
+**path.resolve**(_string dir, [string dir, string dir]_)\
+Resolves the provided sequence of path-segments into an absolute path. 
+&nbsp;  
+&nbsp;  
+**path.join**(_string dir, [string dir, string dir])\
+joins all given path segments together using the platform-specific separator as a delimiter, then normalizes the resulting path.
+&nbsp;  
+&nbsp;  
+**path.relative**(_string from, string to_)\
+Returns the relative path from from to to based on the current working directory. If from and to each resolve to the same path (after calling path.resolve() on each), a zero-length string is returned.
+&nbsp;  
+&nbsp;  
+**path.extname**(_string from, string to_)\
+Returns the extension of the path, from the last occurrence of the . (period) character to end of string in the last portion of the path. 
+&nbsp;  
+&nbsp;  
+**path.isAbsolute**(_string path_)\
+Returns true or false depending on wehther the path is an absolute path.
+&nbsp;  
+&nbsp;  
+**path.normalize**(_string path_)\
+Normalizes the given path, resolving '..' and '.' segments.  
+When multiple, sequential path segment separation characters are found (e.g. / on POSIX and either \ or / on Windows), they are replaced by a single instance of the platform-specific path segment separator (/ on POSIX and \ on Windows). 
+ 
+Trailing separators are preserved.
+&nbsp;  
+&nbsp;  
+
 
