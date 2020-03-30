@@ -240,7 +240,11 @@ After using the above logic to determine in which directory to look for the requ
 - if the file isn't found then TINN looks for the presence of a directory called `mymodule`. If such directory is found, then TINN looks for a file called `mymodule.js` inside it
 - If the file isn't found then TINN looks for the project file of the module. The project file is called `package.json` and it contains various metadata relevant to the module. If `package.json` exists in the directory, then TINN parses it and looks for a property called `main` whose value determines what file must be loaded by TINN for the requested module. For instance, assuming that in `project.json` the property `main` is set to `index.js` then TINN will load `index.js`.
 
-   
+## __filename and __dirname variables ##
+This two variables are always defined and represent the filename and the directory of the current script.
+
+## load function ## 
+In addition to `require` TINN also offers a more simple way of executing scripts: the `load` function. This function reads the content of the requested script and processes it in the current scope.  The argument passed to `load` is the path of the requested script relative to the current one.       
 
 
  
