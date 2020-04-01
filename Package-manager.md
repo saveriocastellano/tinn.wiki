@@ -1,4 +1,6 @@
 The TINN executable is also a package manager and builder for native modules.  
+&nbsp;  
+  
 The package manager is inspired by `npm` and provides install/uninstall commands what work in the same fashion as the ones in `npm`. Dependencies are automatically resolved and installed/uninstalled.  
 Packages can be installed locally (in the local `tinn_modules` directory in the current project) or globally (in the TINN root directory or in `TINN_PATH` if this environment variable is set).  
 &nbsp;  
@@ -90,6 +92,37 @@ Project identifiers can be either the bare name of the project or the project na
 The project version can be either a specific version, or a version prefixed with `~` (tilde) or a version prefixed with `^` (caret). The `tilde` and `caret` have the following meanings:  
 * `~version` "Approximately equivalent to version", will update you to all future patch versions, without incrementing the minor version. ~1.2.3 will use releases from 1.2.3 to <1.3.0.
 * `^version` "Compatible with version", will update you to all future minor/patch versions, without incrementing the major version. ^2.3.4 will use releases from 2.3.4 to <3.0.0.  
+
+### Native module builder ###
+The TINN executable is also capable of building native modules.  
+Native modules once built are shared libraries whose files are located in the `modules/` directory.  
+The files needed to build a module are located under `build/modules/module_name` where `module_name` is the name of the module.  
+Use the `build` command to build all modules:  
+```sh
+$ tinn build
+```
+To build only a specific module add its name to the command: 
+```sh
+$ tinn build http
+````
+
+Use the `clean` command to clean all modules:
+```sh
+$ tinn clean
+```
+To build only a specific module add its name to the command: 
+```sh
+$ tinn clean http
+```
+
+
+
+
+
+ 
+
+
+
 
 
 
