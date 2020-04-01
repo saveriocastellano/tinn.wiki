@@ -20,11 +20,14 @@ Returns this output:
  tinn_web 249009685 - Simple web framework for TINN
  WebtechExamen_TinneJacobs 56081942 - Webtech
  TinnesWebsite 150573377
- angular-web-application-TinnyNoyens 192178214 - angular-web-application-TinnyNoyens created by GitHub Classroom
+ angular-web-application-TinnyNoyens 192178214 - angular-web-application-TinnyNoyens
  tinnker-web 33100986 - Website for the tinnker
  Tinn-R-Website 151596616 - Tinn-R Editor Website
  tinng-client-web 25534302 - Standard web client for the "tinng" communication service
+
+SUCCESS 7 projects found.
 ```
+For each project search returns the following information: project name, id and description 
 
 ### info ### 
 Returns information about a package.  
