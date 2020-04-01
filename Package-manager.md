@@ -4,6 +4,9 @@ Packages can be installed locally (in the local `tinn_modules` directory in the 
 &nbsp;  
 The TINN package manager does not have its own registry. It uses github APIs to search and download packages. This means that only github projects can be installed via the TINN package manager.  
 &nbsp;  
+**A note on dependencies***: this package manager has basic support for dependencies. Just like with `npm` dependencies can be specified in the `package.json` file of a project (see [dependencies]())
+
+
 List of supported commands:
 ### search ### 
 Searches for a package in git.  
@@ -64,5 +67,24 @@ When a package is uninstalled locally its dependencies are also uninstall and th
 Uninstalling a package that is a dependency of one or more packages currently installed produces an error.  
 A package can be forced to uninstall by using the `--force` or `-f` flag.  
   
-
+## Dependencies ##
+Dependencies of a project are specified in `package.json` file inside the project directory.  
+Here is an example `package.json` file of a project called `myproject` that has four dependencies:
+```sh
+{
+    "version": "0.5.2",
+    "name": "simple_project",
+    "dependencies": {
+        "other_project": "2.0.0",
+        "second_project 48586003": "1.5.2",
+        "third_project": "~3.5.0",
+        "fourth_project": "^4.2.0"
+     }
+}
+```
+As show in the above example, the dependencies are specified in an object whose keys are project identifiers and values are project versions. 
+Project identifiers can be either the bare name of the project or the project name followed by a space and the project id.  
+The project version can be either a specific version, or a version prefixed with `~` (tilde) or a version prefixed with `^` (caret). The `tilde` and `caret` have the following meanings:  
+* `~version` "Approximately equivalent to version", will update you to all future patch versions, without incrementing the minor version. ~1.2.3 will use releases from 1.2.3 to <1.3.0.
+* `^version` "Compatible with version", will update you to all future minor/patch versions, without incrementing the major version. ^2.3.4 will use releases from 2.3.4 to <3.0.0.
 
