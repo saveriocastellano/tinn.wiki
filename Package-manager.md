@@ -36,6 +36,18 @@ $ tinn info package_name
 ```
 Here `package_name` must be the name of the package or a search string (in this case the information returned corresponds to the first package matching the search string). 
 
-** install**
-Installs a package  
+### install ###
+Installs the requested package and all its dependencies. 
+E.g.
+```sh
+$ tinn install tinn_web
+```
+By default the package is installed locally in `tinn_modules` directory. If `package.json` exists in the current project
+then the package being installed is saved as a dependency of the current project in its `package.json` file.  
+if the `--global` or `-g` flag is provided then the package is installed globally. The global installation path is the directory pointed to by the `NODE_PATH` environment variable when set or the `tinn_modules` directory in the TINN root directory.  
+    
   
+
+
+
+
