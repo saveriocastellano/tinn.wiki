@@ -35,6 +35,11 @@ Returns information about a package.
 $ tinn info package_name
 ```
 Here `package_name` must be the name of the package or a search string (in this case the information returned corresponds to the first package matching the search string). 
+When using this command in order to be sure that the right project is identified it is possible to add the project id after a space following the project name:
+```sh
+ $ tinn info tinn_web 249009685
+```
+The following details are returned: project name, id, description, url, creation date, date of last update, tags.
 
 ### install ###
 Installs the requested package and all its dependencies.  
