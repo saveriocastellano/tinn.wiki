@@ -6,9 +6,15 @@ The TINN package manager does not have its own registry. It uses github APIs to 
 &nbsp;  
 List of supported commands:
 ** search ** searches a package in git.  
+```sh
+$ tinn search search_string
 ```
-$ tinn search _packagename_
+All packages matching `search_string` will be returned.  
+** info ** returns information about a package  
 ```
+$ tinn info package_name
+```
+
 ** install**
 Installs a package  
   
