@@ -37,8 +37,7 @@ $ tinn info package_name
 Here `package_name` must be the name of the package or a search string (in this case the information returned corresponds to the first package matching the search string). 
 
 ### install ###
-Installs the requested package and all its dependencies. 
-E.g.
+Installs the requested package and all its dependencies.  
 ```sh
 $ tinn install tinn_web
 ```
