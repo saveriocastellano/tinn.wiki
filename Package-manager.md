@@ -66,7 +66,10 @@ If the `--global` or `-g` flag is provided the package is uninstalled globally (
 When a package is uninstalled locally its dependencies are also uninstall and the current project's `package.json` file is updated is there is any.  
 Uninstalling a package that is a dependency of one or more packages currently installed produces an error.  
 A package can be forced to uninstall by using the `--force` or `-f` flag.  
-  
+
+## remove ##
+This is an alias for `uninstall`.
+
 ## Dependencies ##
 Dependencies of a project are specified in `package.json` file inside the project directory.  
 Here is an example `package.json` file of a project called `myproject` that has four dependencies:
