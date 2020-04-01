@@ -5,7 +5,8 @@ Packages can be installed locally (in the local `tinn_modules` directory in the 
 The TINN package manager does not have its own registry. It uses github APIs to search and download packages. This means that only github projects can be installed via the TINN package manager.  
 &nbsp;  
 List of supported commands:
-** search ** searches a package in git.  
+## search command ## 
+Searches a package in git.  
 ```sh
 $ tinn search search_string
 ```
