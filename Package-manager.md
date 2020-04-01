@@ -4,7 +4,7 @@ Packages can be installed locally (in the local `tinn_modules` directory in the 
 &nbsp;  
 The TINN package manager does not have its own registry. It uses github APIs to search and download packages. This means that only github projects can be installed via the TINN package manager.  
 &nbsp;  
-**A note on dependencies***: this package manager has basic support for dependencies. Just like with `npm` dependencies can be specified in the `package.json` file of a project (see [dependencies]())
+**A note on dependencies***: this package manager has basic support for dependencies. Just like with `npm` dependencies can be specified in the `package.json` file of a project (see [dependencies](https://github.com/saveriocastellano/tinn/wiki/Package-manager#dependencies)).
 
 
 List of supported commands:
