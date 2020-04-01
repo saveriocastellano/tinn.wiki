@@ -57,9 +57,12 @@ In order to install a specific tag of a project specify the tag name by appendin
 ```sh
 $ tinn install tinn_web@0.0.1 249009685
 ```
-
-
-
-
+### uninstall ###
+Uninstalls a package and it dependencies. 
+If the `--global` or `-g` flag is provided the package is uninstalled globally (in this case its dependencies are not uninstalled).  
+When a package is uninstalled locally its dependencies are also uninstall and the current project's `package.json` file is updated is there is any.  
+Uninstalling a package that is a dependency of one or more packages currently installed produces an error.  
+A package can be forced to uninstall by using the `--force` or `-f` flag.  
+  
 
 
