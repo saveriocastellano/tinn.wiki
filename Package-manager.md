@@ -82,9 +82,11 @@ Here is an example `package.json` file of a project called `myproject` that has 
      }
 }
 ```
-As show in the above example, the dependencies are specified in an object whose keys are project identifiers and values are project versions. 
-Project identifiers can be either the bare name of the project or the project name followed by a space and the project id.  
+As shown in the above example, the dependencies are specified in an object whose keys are project identifiers and values are project versions. 
+Project identifiers can be either the bare name of the project or the project name followed by a space and the project id (see `info` and `install` commands).  
 The project version can be either a specific version, or a version prefixed with `~` (tilde) or a version prefixed with `^` (caret). The `tilde` and `caret` have the following meanings:  
 * `~version` "Approximately equivalent to version", will update you to all future patch versions, without incrementing the minor version. ~1.2.3 will use releases from 1.2.3 to <1.3.0.
-* `^version` "Compatible with version", will update you to all future minor/patch versions, without incrementing the major version. ^2.3.4 will use releases from 2.3.4 to <3.0.0.
+* `^version` "Compatible with version", will update you to all future minor/patch versions, without incrementing the major version. ^2.3.4 will use releases from 2.3.4 to <3.0.0.  
+
+
 
