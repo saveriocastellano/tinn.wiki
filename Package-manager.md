@@ -44,13 +44,21 @@ The following details are returned: project name, id, description, url, creation
 ### install ###
 Installs the requested package and all its dependencies.  
 ```sh
-$ tinn install tinn_web
+$ tinn install package_name
 ```
 By default the package is installed locally in `tinn_modules` directory. If `package.json` exists in the current project
 then the package being installed is saved as a dependency of the current project in its `package.json` file.  
 if the `--global` or `-g` flag is provided then the package is installed globally. The global installation path is the directory pointed to by the `NODE_PATH` environment variable when set or the `tinn_modules` directory in the TINN root directory.  
-    
-  
+As for the `info` command, in order to be sure that the right project is install, it is possible to add a space after `project_name` followed by the id of the project:  
+```sh
+ $ tinn install tinn_web 249009685
+```
+In order to install a specific tag of a project specify the tag name by appending it to the project name using `@` as a separator:  
+```sh
+$ tinn install tinn_web@0.0.1 249009685
+```
+
+
 
 
 
