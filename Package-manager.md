@@ -68,7 +68,7 @@ When a package is uninstalled locally its dependencies are also uninstall and th
 Uninstalling a package that is a dependency of one or more packages currently installed produces an error.  
 A package can be forced to uninstall by using the `--force` or `-f` flag.  
 
-## remove ##
+### remove ###
 This is an alias for `uninstall`.
 
 ## Dependencies ##
