@@ -1,4 +1,4 @@
-The TINN executable is also a package manager and builder for native modules.  
+The TINN executable is also a package manager and [builder for native modules](https://github.com/saveriocastellano/tinn/wiki/Package-manager#native-module-builder).  
 
 The package manager is inspired by `npm` and provides install/uninstall commands what work in the same fashion as the ones in `npm`. Dependencies are automatically resolved and installed/uninstalled.  
 Packages can be installed locally (in the local `tinn_modules` directory in the current project) or globally (in the TINN root directory or in `TINN_PATH` if this environment variable is set).  
