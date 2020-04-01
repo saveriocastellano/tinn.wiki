@@ -6,8 +6,8 @@ The TINN package manager does not have its own registry. It uses github APIs to 
 &nbsp;  
 **A note on dependencies**: this package manager has basic support for dependencies. Just like with `npm` dependencies can be specified in the `package.json` file of a project (see [dependencies](https://github.com/saveriocastellano/tinn/wiki/Package-manager#dependencies)).
 
+## List of supported commands ##
 
-List of supported commands:
 ### search ### 
 Searches for a package in git.  
 ```sh
