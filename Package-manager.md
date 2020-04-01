@@ -11,6 +11,20 @@ Searches for a package in git.
 $ tinn search search_string
 ```
 All packages matching `search_string` will be returned.  
+For instance the following command:
+```sh
+$ tinn search tinn_web
+```
+Returns this output:
+```sh
+ tinn_web 249009685 - Simple web framework for TINN
+ WebtechExamen_TinneJacobs 56081942 - Webtech
+ TinnesWebsite 150573377
+ angular-web-application-TinnyNoyens 192178214 - angular-web-application-TinnyNoyens created by GitHub Classroom
+ tinnker-web 33100986 - Website for the tinnker
+ Tinn-R-Website 151596616 - Tinn-R Editor Website
+ tinng-client-web 25534302 - Standard web client for the "tinng" communication service
+```
 
 ### info ### 
 Returns information about a package.  
